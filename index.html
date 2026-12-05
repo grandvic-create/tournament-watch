@@ -1,87 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Victoria Casino Elgin Poker Room</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<title>Grand Victoria Casino Elgin Poker Room</title>
+    body {
+      background: #0a0a0a;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #ffffff;
+      line-height: 1.5;
+    }
 
-<style>
+    .header {
+      background: #ffffff;
+      padding: 30px 20px;
+      text-align: center;
+    }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
+    .header img {
+      max-width: 600px;
+      width: 100%;
+      height: auto;
+      display: inline-block;
+    }
 
-body{
-background:#0a0a0a;
-font-family:Arial,sans-serif;
-color:white;
-}
+    .banner {
+      text-align: center;
+      padding: 40px 20px;
+      background: #111111;
+      border-top: 3px solid #d4af37;
+      border-bottom: 3px solid #d4af37;
+    }
 
-.header{
-background:white;
-padding:30px;
-text-align:center;
-}
+    .banner h1 {
+      color: #d4af37;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
 
-.header img{
-max-width:600px;
-width:100%;
-height:auto;
-}
+    .banner p {
+      font-size: 1.1rem;
+      color: #dddddd;
+      max-width: 750px;
+      margin: 0 auto;
+    }
 
-.banner{
-text-align:center;
-padding:40px 20px;
-background:#111;
-border-top:3px solid #d4af37;
-border-bottom:3px solid #d4af37;
-}
+    .flyers {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px;
+    }
 
-.banner h1{
-color:#d4af37;
-font-size:3rem;
-margin-bottom:10px;
-}
+    .flyer {
+      background: #111111;
+      padding: 12px;
+      border: 3px solid #d4af37;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
 
-.banner p{
-font-size:1.1rem;
-color:#ddd;
-}
+    .flyer:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+    }
 
-.flyers{
-max-width:1600px;
-margin:auto;
-padding:30px;
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
-gap:25px;
-}
+    .flyer img {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+      cursor: pointer;
+    }
 
-.flyer{
-background:#111;
-padding:10px;
-border:3px solid #d4af37;
-border-radius:12px;
-transition:.3s;
-}
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
 
-.flyer:hover{
-transform:translateY(-5px);
-}
+    .lightbox.active {
+      display: flex;
+    }
 
-.flyer img{
-width:100%;
-display:block;
-border-radius:8px;
-cursor:pointer;
-}
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      border: 3px solid #d4af37;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    }
 
-.lightbox{
-display:none;
-position:fixed;
-top:0;
-left:0;
-width:100%;
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 30px;
+      color: #d4af37;
+      font-size: 2.5rem;
+      font-weight: bold;
+      background: none;
+      border: none;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .lightbox-close:hover {
+      color: #ffffff;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 25px 20px;
+      background: #111111;
+      border-top: 1px solid #222222;
+      color: #999999;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <!-- Replace src with your Grand Victoria Casino / WSOP Poker Room logo file -->
+    <img src="logo.png" alt="Grand Victoria Casino Elgin Poker Room Logo">
+  </header>
+
+  <section class="banner">
+    <h1>Grand Victoria Casino Elgin Poker Room</h1>
+    <p>Daily &amp; Special Poker Tournament Schedules &amp; Structures</p>
+  </section>
+
+  <main class="flyers">
+    <!-- Replace flyer image paths below with your actual flyer image or PDF links -->
+    <article class="flyer">
+      <img src="flyer-tuesday.jpg" alt="$150 Tuesdays Tournament" onclick="openLightbox(this)">
+    </article>
+
+    <article class="flyer">
+      <img src="flyer-friday.jpg" alt="Nightly Friday Tournament" onclick="openLightbox(this)">
+    </article>
+
+    <article class="flyer">
+      <img src="flyer-sunday-deepstack.jpg" alt="Sunday Deepstack Tournament" onclick="openLightbox(this)">
+    </article>
+
+    <article class="flyer">
+      <img src="flyer-saturday-monster.jpg" alt="First Saturday Monster Stack" onclick="openLightbox(this)">
+    </article>
+
+    <article class="flyer">
+      <img src="flyer-high-roller.jpg" alt="High Roller Tournament" onclick="openLightbox(this)">
+    </article>
+
+    <article class="flyer">
+      <img src="flyer-sunday-bounty.jpg" alt="Sunday Special Black Chip Bounty" onclick="openLightbox(this)">
+    </article>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" aria-label="Close lightbox" onclick="closeLightbox(event)">&times;</button>
+    <img id="lightbox-img" class="lightbox-content" src="" alt="Expanded Tournament Flyer">
+  </div>
+
+  <footer class="footer">
+    <p>Must be 21 or older to gamble. Know When to Stop Before You Start.&reg; Gambling Problem? Call 1-800-GAMBLER.</p>
+  </footer>
+
+  <script>
+    function openLightbox(imgElement) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      lightboxImg.src = imgElement.src;
+      lightboxImg.alt = imgElement.alt;
+      lightbox.classList.add('active');
+    }
+
+    function closeLightbox(event) {
+      if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    });
+  </script>
+
+</body>
+</html>
