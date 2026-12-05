@@ -30,28 +30,21 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    body.splash-active,
-    body.modal-open {
-      overflow: hidden;
-    }
-
     /* Intro Splash Screen */
     .splash-screen {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      z-index: 99999;
       background: #f9f9f9;
-      z-index: 20000;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px;
+      cursor: pointer;
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
-      cursor: pointer;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
     }
 
     .splash-screen.fade-out {
@@ -64,24 +57,7 @@
       max-width: min(460px, 85vw);
       width: 100%;
       height: auto;
-      object-fit: contain;
-      animation: splashZoom 1.4s ease-out forwards;
-    }
-
-    .splash-bar-wrap {
-      width: min(220px, 60vw);
-      height: 3px;
-      background: #e2e2e2;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 28px;
-    }
-
-    .splash-bar {
-      width: 0%;
-      height: 100%;
-      background: #d4af37;
-      animation: splashProgress 1.8s ease-in-out forwards;
+      animation: splashZoom 1.6s ease-out forwards;
     }
 
     @keyframes splashZoom {
@@ -95,13 +71,24 @@
       }
     }
 
-    @keyframes splashProgress {
-      0% {
-        width: 0%;
-      }
-      100% {
-        width: 100%;
-      }
+    /* Spinning Poker Chip Loader */
+    .splash-chip-wrap {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .splash-chip {
+      width: 58px;
+      height: 58px;
+      animation: chipSpin 1.35s linear infinite;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
+    }
+
+    @keyframes chipSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     .header {
@@ -111,7 +98,7 @@
     }
 
     .header img {
-      max-width: 550px;
+      max-width: 600px;
       width: 100%;
       height: auto;
       display: inline-block;
@@ -125,24 +112,22 @@
       border-bottom: 3px solid #d4af37;
     }
 
-    .banner h1 {
-      font-family: 'Poker Vladimir Nikolic', Georgia, serif;
-      font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+    .banner p {
+      font-family: 'Poker Vladimir Nikolic', Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.35rem, 3.8vw, 2.2rem);
       color: #d4af37;
-      max-width: 850px;
+      max-width: 820px;
       margin: 0 auto;
-      font-weight: normal;
-      letter-spacing: 1px;
-      line-height: 1.3;
+      letter-spacing: 0.8px;
     }
 
     .flyers {
       max-width: 1600px;
       margin: 0 auto;
-      padding: 20px 16px 32px;
+      padding: 24px 16px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-      gap: 20px;
+      gap: 22px;
     }
 
     .flyer {
@@ -150,70 +135,61 @@
       padding: 12px;
       border: 3px solid #d4af37;
       border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
       display: flex;
       flex-direction: column;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      justify-content: space-between;
     }
 
-    @media (hover: hover) {
-      .flyer:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
-      }
+    .flyer:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
     }
 
     .flyer img {
       width: 100%;
-      height: auto;
       display: block;
       border-radius: 8px;
       cursor: pointer;
     }
 
     .flyer-footer {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid #262626;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #262626;
     }
 
     .flyer-title {
-      font-family: 'Poker Vladimir Nikolic', Georgia, serif;
-      font-size: 1.15rem;
-      font-weight: normal;
-      letter-spacing: 0.5px;
-      color: #f0f0f0;
-      line-height: 1.25;
-      cursor: pointer;
+      font-family: 'Poker Vladimir Nikolic', Georgia, 'Times New Roman', serif;
+      font-size: 1.05rem;
+      color: #f3e5ab;
+      letter-spacing: 0.4px;
     }
 
     .btn-pdf {
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
       padding: 5px 10px;
       border-radius: 6px;
+      background: #d4af37;
+      color: #0a0a0a;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 0.75rem;
       font-weight: bold;
       text-decoration: none;
-      cursor: pointer;
-      background: #d4af37;
-      color: #0a0a0a;
-      border: 1px solid #d4af37;
       white-space: nowrap;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .btn-pdf:hover,
+    .btn-pdf:hover {
+      background: #e5c453;
+    }
+
     .btn-pdf:active {
-      background: #e5c352;
-      border-color: #e5c352;
+      transform: scale(0.96);
     }
 
     /* Mobile-Friendly Zoomable Lightbox */
@@ -223,7 +199,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.96);
+      background: rgba(0, 0, 0, 0.95);
       z-index: 9999;
       flex-direction: column;
     }
@@ -239,20 +215,19 @@
       gap: 10px;
       padding: 12px 16px;
       background: #141414;
-      border-bottom: 1px solid #2a2a2a;
+      border-bottom: 1px solid #333333;
       flex-shrink: 0;
     }
 
-    .lightbox-info {
+    .lightbox-meta {
       display: flex;
       flex-direction: column;
       min-width: 0;
     }
 
     .lightbox-title {
-      font-family: 'Poker Vladimir Nikolic', Georgia, serif;
+      font-family: 'Poker Vladimir Nikolic', Georgia, 'Times New Roman', serif;
       color: #d4af37;
-      font-weight: normal;
       font-size: 1.15rem;
       letter-spacing: 0.5px;
       white-space: nowrap;
@@ -266,22 +241,19 @@
     }
 
     .lightbox-close {
-      background: #222222;
-      color: #d4af37;
-      border: 1px solid #444444;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-family: Arial, Helvetica, sans-serif;
+      background: #d4af37;
+      color: #0a0a0a;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
       font-size: 0.95rem;
       font-weight: bold;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .lightbox-close:hover,
-    .lightbox-close:active {
-      background: #d4af37;
-      color: #0a0a0a;
+    .lightbox-close:hover {
+      background: #e5c453;
     }
 
     .lightbox-viewport {
@@ -297,7 +269,7 @@
 
     .lightbox-content {
       width: 100%;
-      max-width: 720px;
+      max-width: 820px;
       height: auto;
       border: 2px solid #d4af37;
       border-radius: 8px;
@@ -308,7 +280,7 @@
     }
 
     .lightbox-content.zoomed {
-      width: 165%;
+      width: 185%;
       max-width: none;
       cursor: zoom-out;
     }
@@ -317,38 +289,34 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       padding: 10px 16px;
       background: #141414;
-      border-top: 1px solid #2a2a2a;
+      border-top: 1px solid #333333;
       flex-shrink: 0;
     }
 
     .nav-btn {
       background: #222222;
-      color: #ffffff;
-      border: 1px solid #444444;
-      border-radius: 8px;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+      border-radius: 6px;
       padding: 8px 14px;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: bold;
       cursor: pointer;
-      min-width: 92px;
     }
 
     .nav-btn:hover,
     .nav-btn:active {
       background: #d4af37;
       color: #0a0a0a;
-      border-color: #d4af37;
     }
 
     .lightbox-hint {
+      color: #bbbbbb;
+      font-size: 0.8rem;
       text-align: center;
-      font-size: 0.78rem;
-      color: #aaaaaa;
-      padding: 0 6px;
     }
 
     .footer {
@@ -358,118 +326,130 @@
       border-top: 1px solid #222222;
       color: #999999;
       font-size: 0.85rem;
-      max-width: 100%;
+      line-height: 1.6;
     }
 
     .footer p {
       max-width: 900px;
       margin: 0 auto;
-      line-height: 1.6;
     }
 
     @media (max-width: 600px) {
-      .header {
-        padding: 18px 12px;
-      }
-
-      .banner {
-        padding: 22px 14px;
-      }
-
       .flyers {
-        padding: 16px 12px 28px;
-        gap: 16px;
+        padding: 16px 12px;
+        gap: 18px;
+      }
+
+      .flyer {
+        padding: 10px;
       }
 
       .lightbox-viewport {
         padding: 10px;
       }
-
-      .nav-btn {
-        padding: 8px 10px;
-        min-width: 78px;
-        font-size: 0.8rem;
-      }
     }
   </style>
 </head>
-<body class="splash-active">
+<body>
 
-  <!-- Intro Splash Screen with Embedded Grand Victoria Casino Elgin Logo -->
+  <!-- Intro Splash Screen -->
   <div id="splashScreen" class="splash-screen" role="dialog" aria-label="Grand Victoria Casino Elgin">
-    <img src="data:image/png;base64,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" alt="Grand Victoria Casino Elgin" class="splash-logo">
-    <div class="splash-bar-wrap">
-      <div class="splash-bar"></div>
+    <img class="splash-logo" src="data:image/png;base64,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" alt="Grand Victoria Casino Elgin">
+    <div class="splash-chip-wrap" aria-hidden="true">
+      <svg class="splash-chip" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer chip body -->
+        <circle cx="50" cy="50" r="46" fill="#141414" stroke="#d4af37" stroke-width="3"/>
+        <!-- 6 Edge stripes -->
+        <g fill="#ffffff">
+          <rect x="44" y="4" width="12" height="12" rx="1.5"/>
+          <rect x="44" y="84" width="12" height="12" rx="1.5"/>
+          <rect x="44" y="4" width="12" height="12" rx="1.5" transform="rotate(60 50 50)"/>
+          <rect x="44" y="84" width="12" height="12" rx="1.5" transform="rotate(60 50 50)"/>
+          <rect x="44" y="4" width="12" height="12" rx="1.5" transform="rotate(120 50 50)"/>
+          <rect x="44" y="84" width="12" height="12" rx="1.5" transform="rotate(120 50 50)"/>
+        </g>
+        <!-- Dashed inner ring -->
+        <circle cx="50" cy="50" r="31" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <!-- Center inlay -->
+        <circle cx="50" cy="50" r="24" fill="#ffffff" stroke="#141414" stroke-width="1.5"/>
+        <!-- Four card suits in center -->
+        <text x="50" y="38" text-anchor="middle" font-size="13" fill="#141414" font-family="serif">&#9824;</text>
+        <text x="64" y="54" text-anchor="middle" font-size="13" fill="#c8102e" font-family="serif">&#9829;</text>
+        <text x="50" y="69" text-anchor="middle" font-size="13" fill="#141414" font-family="serif">&#9827;</text>
+        <text x="36" y="54" text-anchor="middle" font-size="13" fill="#c8102e" font-family="serif">&#9830;</text>
+        <!-- Center gold dot -->
+        <circle cx="50" cy="50" r="3" fill="#d4af37"/>
+      </svg>
     </div>
   </div>
 
   <header class="header">
-    <img src="images/images/logo.jpeg" alt="World Series of Poker Room Logo">
+    <img src="images/images/logo.jpeg" alt="Grand Victoria Casino Elgin Poker Room Logo">
   </header>
 
   <section class="banner">
-    <h1>Poker Tournament Schedules &amp; Structures</h1>
+    <p>Poker Tournament Schedules &amp; Structures</p>
   </section>
 
   <main class="flyers">
-    <article class="flyer" data-index="0">
-      <img src="images/tuesday.png" alt="$150 Tuesdays Tournament" class="flyer-img">
+    <article class="flyer">
+      <img src="images/tuesday.png" alt="$150 Tuesdays Tournament">
       <div class="flyer-footer">
-        <div class="flyer-title">$150 Tuesdays Tournament</div>
-        <a href="150_tuesdays_tournament.pdf" download class="btn-pdf">Download PDF</a>
+        <span class="flyer-title">$150 Tuesdays Tournament</span>
+        <a class="btn-pdf" href="150_tuesdays_tournament.pdf" download>Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer" data-index="1">
-      <img src="images/friday.png" alt="Nightly Friday Tournament" class="flyer-img">
+    <article class="flyer">
+      <img src="images/friday.png" alt="Nightly Friday Tournament">
       <div class="flyer-footer">
-        <div class="flyer-title">Nightly Friday Tournament</div>
-        <a href="nightly_friday_tournament.pdf" download class="btn-pdf">Download PDF</a>
+        <span class="flyer-title">Nightly Friday Tournament</span>
+        <a class="btn-pdf" href="nightly_friday_tournament.pdf" download>Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer" data-index="2">
-      <img src="images/sunday.png" alt="Sunday Deepstack Tournament" class="flyer-img">
+    <article class="flyer">
+      <img src="images/sunday.png" alt="Sunday Deepstack Tournament">
       <div class="flyer-footer">
-        <div class="flyer-title">Sunday Deepstack Tournament</div>
-        <a href="sunday_deepstack_tournament.pdf" download class="btn-pdf">Download PDF</a>
+        <span class="flyer-title">Sunday Deepstack Tournament</span>
+        <a class="btn-pdf" href="sunday_deepstack_tournament.pdf" download>Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer" data-index="3">
-      <img src="images/monster-stack.png" alt="First Saturday Monster Stack" class="flyer-img">
+    <article class="flyer">
+      <img src="images/monster-stack.png" alt="First Saturday Monster Stack">
       <div class="flyer-footer">
-        <div class="flyer-title">First Saturday Monster Stack</div>
-        <a href="first_saturday_monster_stack.pdf" download class="btn-pdf">Download PDF</a>
+        <span class="flyer-title">First Saturday Monster Stack</span>
+        <a class="btn-pdf" href="first_saturday_monster_stack.pdf" download>Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer" data-index="4">
-      <img src="images/high-roller.png" alt="High Roller Tournament" class="flyer-img">
+    <article class="flyer">
+      <img src="images/high-roller.png" alt="High Roller Tournament">
       <div class="flyer-footer">
-        <div class="flyer-title">High Roller Tournament</div>
-        <a href="high_roller_tournament.pdf" download class="btn-pdf">Download PDF</a>
+        <span class="flyer-title">High Roller Tournament</span>
+        <a class="btn-pdf" href="high_roller_tournament.pdf" download>Download PDF</a>
       </div>
     </article>
   </main>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
     <div class="lightbox-topbar">
-      <div class="lightbox-info">
-        <span id="lightbox-title" class="lightbox-title">Tournament Structure</span>
-        <span id="lightbox-counter" class="lightbox-counter">1 of 5</span>
+      <div class="lightbox-meta">
+        <span id="lightboxTitle" class="lightbox-title">Tournament Structure</span>
+        <span id="lightboxCounter" class="lightbox-counter">1 of 5</span>
       </div>
-      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close popup">Close &times;</button>
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close popup">Close &times;</button>
     </div>
 
-    <div id="lightbox-viewport" class="lightbox-viewport">
-      <img id="lightbox-img" class="lightbox-content" src="" alt="Expanded Tournament Flyer">
+    <div id="lightboxViewport" class="lightbox-viewport">
+      <img id="lightboxImg" class="lightbox-content" src="" alt="Expanded Tournament Flyer">
     </div>
 
     <div class="lightbox-bottombar">
-      <button type="button" id="prev-btn" class="nav-btn" aria-label="Previous tournament">&larr; Previous</button>
-      <div class="lightbox-hint">Pinch or tap image to zoom</div>
-      <button type="button" id="next-btn" class="nav-btn" aria-label="Next tournament">Next &rarr;</button>
+      <button id="prevFlyerBtn" class="nav-btn" type="button" aria-label="Previous tournament">&larr; Previous</button>
+      <span class="lightbox-hint">Pinch or double-tap image to zoom</span>
+      <button id="nextFlyerBtn" class="nav-btn" type="button" aria-label="Next tournament">Next &rarr;</button>
     </div>
   </div>
 
@@ -478,134 +458,149 @@
   </footer>
 
   <script>
-    const splashScreen = document.getElementById('splashScreen');
-    let splashDismissed = false;
+    (function () {
+      /* Splash screen logic */
+      const splashScreen = document.getElementById('splashScreen');
+      let splashDismissed = false;
 
-    function dismissSplash() {
-      if (splashDismissed) return;
-      splashDismissed = true;
-      splashScreen.classList.add('fade-out');
-      document.body.classList.remove('splash-active');
-      setTimeout(function () {
-        splashScreen.style.display = 'none';
-      }, 750);
-    }
-
-    window.addEventListener('load', function () {
-      setTimeout(dismissSplash, 1900);
-    });
-
-    setTimeout(dismissSplash, 2600);
-    splashScreen.addEventListener('click', dismissSplash);
-
-    const lightbox = document.getElementById('lightbox');
-    const lightboxViewport = document.getElementById('lightbox-viewport');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxTitle = document.getElementById('lightbox-title');
-    const lightboxCounter = document.getElementById('lightbox-counter');
-    const closeBtn = document.getElementById('lightbox-close');
-    const prevBtn = document.getElementById('prev-btn');
-    const nextBtn = document.getElementById('next-btn');
-
-    const flyerCards = Array.from(document.querySelectorAll('.flyer'));
-    let currentIndex = 0;
-
-    function resetZoom() {
-      lightboxImg.classList.remove('zoomed');
-      lightboxViewport.scrollTo(0, 0);
-    }
-
-    function showFlyer(index) {
-      currentIndex = (index + flyerCards.length) % flyerCards.length;
-      const img = flyerCards[currentIndex].querySelector('.flyer-img');
-      const imgSrc = img.currentSrc || img.getAttribute('src');
-      lightboxImg.src = imgSrc;
-      lightboxImg.alt = img.alt;
-      lightboxTitle.textContent = img.alt || 'Tournament Structure';
-      lightboxCounter.textContent = 'Tournament ' + (currentIndex + 1) + ' of ' + flyerCards.length;
-      resetZoom();
-    }
-
-    function openLightbox(index) {
-      showFlyer(index);
-      lightbox.classList.add('active');
-      document.body.classList.add('modal-open');
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove('active');
-      document.body.classList.remove('modal-open');
-      lightboxImg.src = '';
-      resetZoom();
-    }
-
-    flyerCards.forEach(function (card, index) {
-      const img = card.querySelector('.flyer-img');
-      const title = card.querySelector('.flyer-title');
-      img.addEventListener('click', function () {
-        openLightbox(index);
-      });
-      title.addEventListener('click', function () {
-        openLightbox(index);
-      });
-    });
-
-    lightboxImg.addEventListener('click', function (event) {
-      event.stopPropagation();
-      lightboxImg.classList.toggle('zoomed');
-    });
-
-    prevBtn.addEventListener('click', function (event) {
-      event.stopPropagation();
-      showFlyer(currentIndex - 1);
-    });
-
-    nextBtn.addEventListener('click', function (event) {
-      event.stopPropagation();
-      showFlyer(currentIndex + 1);
-    });
-
-    closeBtn.addEventListener('click', closeLightbox);
-
-    lightboxViewport.addEventListener('click', function (event) {
-      if (event.target === lightboxViewport) {
-        closeLightbox();
+      function dismissSplash() {
+        if (splashDismissed || !splashScreen) return;
+        splashDismissed = true;
+        splashScreen.classList.add('fade-out');
+        document.body.style.overflow = '';
+        setTimeout(function () {
+          splashScreen.style.display = 'none';
+        }, 700);
       }
-    });
 
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    lightboxViewport.addEventListener('touchstart', function (event) {
-      if (event.touches.length === 1) {
-        touchStartX = event.changedTouches[0].screenX;
+      if (splashScreen) {
+        document.body.style.overflow = 'hidden';
+        setTimeout(dismissSplash, 1900);
+        splashScreen.addEventListener('click', dismissSplash);
       }
-    }, { passive: true });
 
-    lightboxViewport.addEventListener('touchend', function (event) {
-      if (event.changedTouches.length === 1 && !lightboxImg.classList.contains('zoomed')) {
-        touchEndX = event.changedTouches[0].screenX;
-        const deltaX = touchEndX - touchStartX;
-        if (Math.abs(deltaX) > 65) {
-          if (deltaX < 0) {
-            showFlyer(currentIndex + 1);
-          } else {
-            showFlyer(currentIndex - 1);
-          }
+      /* Lightbox gallery logic */
+      const lightbox = document.getElementById('lightbox');
+      const lightboxViewport = document.getElementById('lightboxViewport');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const closeBtn = document.getElementById('lightboxClose');
+      const prevBtn = document.getElementById('prevFlyerBtn');
+      const nextBtn = document.getElementById('nextFlyerBtn');
+
+      const flyerImages = Array.from(document.querySelectorAll('.flyer img'));
+      let currentIndex = 0;
+      let isZoomed = false;
+      let lastTapTime = 0;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      function setZoom(zoomed) {
+        isZoomed = zoomed;
+        if (isZoomed) {
+          lightboxImg.classList.add('zoomed');
+        } else {
+          lightboxImg.classList.remove('zoomed');
+          lightboxViewport.scrollTop = 0;
+          lightboxViewport.scrollLeft = 0;
         }
       }
-    }, { passive: true });
 
-    document.addEventListener('keydown', function (event) {
-      if (!lightbox.classList.contains('active')) return;
-      if (event.key === 'Escape') {
-        closeLightbox();
-      } else if (event.key === 'ArrowLeft') {
-        showFlyer(currentIndex - 1);
-      } else if (event.key === 'ArrowRight') {
-        showFlyer(currentIndex + 1);
+      function showSlide(index) {
+        if (!flyerImages.length) return;
+        currentIndex = (index + flyerImages.length) % flyerImages.length;
+        const img = flyerImages[currentIndex];
+        lightboxImg.src = img.currentSrc || img.getAttribute('src');
+        lightboxImg.alt = img.alt || 'Tournament Structure';
+        lightboxTitle.textContent = img.alt || 'Tournament Structure';
+        lightboxCounter.textContent = (currentIndex + 1) + ' of ' + flyerImages.length;
+        setZoom(false);
       }
-    });
+
+      function openLightbox(index) {
+        showSlide(index);
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+        setZoom(false);
+      }
+
+      flyerImages.forEach(function (img, index) {
+        img.addEventListener('click', function () {
+          openLightbox(index);
+        });
+      });
+
+      lightboxImg.addEventListener('click', function (event) {
+        event.stopPropagation();
+        setZoom(!isZoomed);
+      });
+
+      lightboxImg.addEventListener('touchend', function (event) {
+        if (event.touches.length > 0) return;
+        const currentTime = new Date().getTime();
+        const tapLength = currentTime - lastTapTime;
+        if (tapLength < 300 && tapLength > 0) {
+          event.preventDefault();
+          setZoom(!isZoomed);
+        }
+        lastTapTime = currentTime;
+      });
+
+      prevBtn.addEventListener('click', function (event) {
+        event.stopPropagation();
+        showSlide(currentIndex - 1);
+      });
+
+      nextBtn.addEventListener('click', function (event) {
+        event.stopPropagation();
+        showSlide(currentIndex + 1);
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+
+      lightboxViewport.addEventListener('click', function (event) {
+        if (event.target === lightboxViewport) {
+          closeLightbox();
+        }
+      });
+
+      lightboxViewport.addEventListener('touchstart', function (event) {
+        if (event.touches.length === 1) {
+          touchStartX = event.touches[0].clientX;
+          touchStartY = event.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      lightboxViewport.addEventListener('touchend', function (event) {
+        if (isZoomed || event.changedTouches.length !== 1) return;
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        const deltaY = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(deltaX) > 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+          if (deltaX < 0) {
+            showSlide(currentIndex + 1);
+          } else {
+            showSlide(currentIndex - 1);
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener('keydown', function (event) {
+        if (!lightbox.classList.contains('active')) return;
+        if (event.key === 'Escape') {
+          closeLightbox();
+        } else if (event.key === 'ArrowLeft') {
+          showSlide(currentIndex - 1);
+        } else if (event.key === 'ArrowRight') {
+          showSlide(currentIndex + 1);
+        }
+      });
+    })();
   </script>
 
 </body>
