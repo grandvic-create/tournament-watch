@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Grand Victoria Casino Poker</title>
+
+<style>
+
+:root{
+    --blue:#282c6d;
+    --gold:#c8a548;
+    --black:#111111;
+    --dark:#1d1d1d;
+    --white:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--black);
+    color:white;
+}
+
+header{
+    background:white;
+    text-align:center;
+    padding:20px;
+    border-bottom:5px solid var(--gold);
+}
+
+.logo{
+    max-width:550px;
+    width:95%;
+    height:auto;
+}
+
+nav{
+    margin-top:20px;
+}
+
+nav a{
+    color:var(--blue);
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+    font-size:17px;
+}
+
+nav a:hover{
+    color:var(--gold);
+}
+
+/* HERO */
+
+.hero{
+    background:
+    linear-gradient(rgba(0,0,0,.65),
+    rgba(0,0,0,.65)),
+    url("https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1600");
+
+    background-size:cover;
+    background-position:center;
+
+    text-align:center;
+    padding:120px 20px;
+}
+
+.hero h1{
+    font-size:3.5rem;
+    color:var(--gold);
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:1.3rem;
+}
+
+.hero-btn{
+    display:inline-block;
+    margin-top:30px;
+    background:var(--gold);
+    color:black;
+    text-decoration:none;
+    padding:15px 30px;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+/* GENERAL */
+
+section{
+    padding:70px 8%;
+}
+
+.section-title{
+    text-align:center;
+    color:var(--gold);
+    margin-bottom:40px;
+    font-size:2.2rem;
+}
+
+/* TOURNAMENT TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--dark);
+}
+
+th{
+    background:var(--blue);
+}
+
+th, td{
+    padding:18px;
+    border:1px solid #333;
+    text-align:center;
+}
+
+tr:hover{
+    background:#2a2a2a;
+}
+
+/* PROMO CARDS */
+
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:var(--dark);
+    border:1px solid #333;
+    border-radius:10px;
+    padding:25px;
+}
+
+.card h3{
+    color:var(--gold);
+    margin-bottom:15px;
+}
+
+/* CALENDAR */
+
+.calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:10px;
+}
+
+.day{
+    background:#1f1f1f;
+    padding:20px;
+    text-align:center;
+    border-radius:8px;
+}
+
+.event{
+    background:var(--gold);
+    color:black;
+    font-weight:bold;
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+    line-height:2;
+    font-size:18px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#000;
+    text-align:center;
+    padding:25px;
+    border-top:4px solid var(--gold);
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2rem;
+}
+
+.calendar{
+    grid-template-columns:repeat(2,1fr);
+}
+
+nav a{
+    display:block;
+    margin:10px 0;
+}
+
+table{
+    font-size:14px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<img
+src="gran-victoria-cassino-logo.png"
+alt="Grand Victoria Casino Elgin Logo"
+class="logo">
+
+<nav>
+<a href="#home">Home</a>
+<a href="#schedule">Tournament Schedule</a>
+<a href="#calendar">Calendar</a>
+<a href="#promotions">Promotions</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<section id="home" class="hero">
+
+<h1>Grand Victoria Casino Poker</h1>
+
+<p>
+Tournament Schedules • Promotions • Championship Events
+</p>
+
+<a href="#schedule" class="hero-btn">
+View Schedule
+</a>
+
+</section>
+
+<section id="schedule">
+
+<h2 class="section-title">
+Upcoming Tournament Schedule
+</h2>
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>Event</th>
+<th>Buy-In</th>
+<th>Guarantee</th>
+<th>Start Time</th>
+</tr>
+
+<tr>
+<td>Jan 10</td>
+<td>Sunday Stack</td>
+<td>$150</td>
+<td>$10,000 GTD</td>
+<td>12:00 PM</td>
+</tr>
+
+<tr>
+<td>Jan 17</td>
+<td>Deep Stack Championship</td>
+<td>$300</td>
+<td>$25,000 GTD</td>
+<td>11:00 AM</td>
+</tr>
+
+<tr>
+<td>Jan 24</td>
+<td>High Roller Event</td>
+<td>$600</td>
+<td>$50,000 GTD</td>
+<td>1:00 PM</td>
+</tr>
+
+<tr>
+<td>Jan 31</td>
+<td>Poker Room Classic</td>
+<td>$200</td>
+<td>$15,000 GTD</td>
+<td>12:00 PM</td>
+</tr>
+
+</table>
+
+</section>
+
+<section id="calendar">
+
+<h2 class="section-title">
+Monthly Tournament Calendar
+</h2>
+
+<div class="calendar">
+
+<div class="day">1</div>
+<div class="day">2</div>
+<div class="day">3</div>
+<div class="day event">4<br>Daily Tournament</div>
+<div class="day">5</div>
+<div class="day">6</div>
+<div class="day">7</div>
+
+<div class="day">8</div>
+<div class="day">9</div>
+<div class="day event">10<br>Sunday Stack</div>
+<div class="day">11</div>
+<div class="day">12</div>
+<div class="day">13</div>
+<div class="day">14</div>
+
+</div>
+
+</section>
+
+<section id="promotions">
+
+<h2 class="section-title">
+Current Promotions
+</h2>
+
+<div class="card-container">
+
+<div class="card">
+<h3>High Hand Promotion</h3>
+<p>
+Earn cash prizes for qualifying high hands throughout the week.
+</p>
+</div>
+
+<div class="card">
+<h3>Bad Beat Jackpot</h3>
+<p>
+Ask the poker room for current jackpot amounts and qualifying hands.
+</p>
+</div>
+
+<div class="card">
+<h3>Player Rewards</h3>
+<p>
+Use your Caesars Rewards card while playing poker to earn benefits.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="section-title">
+Visit The Poker Room
+</h2>
+
+<div class="contact">
+
+<p>Grand Victoria Casino</p>
+
+<p>250 South Grove Avenue</p>
+
+<p>Elgin, Illinois 60120</p>
+
+<p>(847) 468-7000</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© Grand Victoria Casino Poker
+</p>
+
+</footer>
+
+</body>
+</html>
