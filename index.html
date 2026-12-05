@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grand Victoria Casino Elgin Poker Room</title>
+  <title>Grand Victoria Poker</title>
   <style>
     * {
       margin: 0;
@@ -90,9 +90,9 @@
       height: 100%;
       background: rgba(0, 0, 0, 0.92);
       z-index: 9999;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      flex-direction: column;
       padding: 20px;
     }
 
@@ -110,10 +110,10 @@
     }
 
     .lightbox-caption {
+      margin-top: 14px;
       color: #d4af37;
       font-size: 1.1rem;
       font-weight: bold;
-      margin-top: 14px;
       text-align: center;
     }
 
@@ -147,12 +147,12 @@
 <body>
 
   <header class="header">
-    <img src="images/images/logo.jpeg" alt="Grand Victoria Casino Elgin Poker Room Logo">
+    <img src="images/images/logo.jpeg" alt="Grand Victoria Poker Logo">
   </header>
 
   <section class="banner">
-    <h1>Grand Victoria Casino Elgin Poker Room</h1>
-    <p>Daily &amp; Special Poker Tournament Schedules &amp; Structures</p>
+    <h1>Grand Victoria Poker</h1>
+    <p>Poker Tournament Schedules &amp; Structures</p>
   </section>
 
   <main class="flyers">
@@ -177,9 +177,9 @@
     </article>
   </main>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded Tournament Flyer">
     <button id="lightbox-close" class="lightbox-close" aria-label="Close lightbox">&times;</button>
-    <img id="lightbox-img" class="lightbox-content" src="" alt="Expanded Tournament Flyer">
+    <img id="lightbox-img" class="lightbox-content" src="" alt="">
     <p id="lightbox-caption" class="lightbox-caption"></p>
   </div>
 
@@ -192,8 +192,9 @@
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxCaption = document.getElementById('lightbox-caption');
     const closeBtn = document.getElementById('lightbox-close');
+    const flyerImages = document.querySelectorAll('.flyer img');
 
-    document.querySelectorAll('.flyer img').forEach(function (img) {
+    flyerImages.forEach(function (img) {
       img.addEventListener('click', function () {
         lightboxImg.src = img.currentSrc || img.getAttribute('src');
         lightboxImg.alt = img.alt;
