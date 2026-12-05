@@ -18,10 +18,6 @@
       line-height: 1.5;
     }
 
-    body.modal-open {
-      overflow: hidden;
-    }
-
     .header {
       background: #ffffff;
       padding: 30px 20px;
@@ -83,7 +79,7 @@
       width: 100%;
       display: block;
       border-radius: 8px;
-      cursor: zoom-in;
+      cursor: pointer;
     }
 
     .lightbox {
@@ -94,9 +90,9 @@
       height: 100%;
       background: rgba(0, 0, 0, 0.92);
       z-index: 9999;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
       padding: 20px;
     }
 
@@ -107,37 +103,31 @@
     .lightbox-content {
       max-width: 90vw;
       max-height: 82vh;
-      width: auto;
-      height: auto;
       object-fit: contain;
       border: 3px solid #d4af37;
       border-radius: 10px;
-      box-shadow: 0 0 35px rgba(0, 0, 0, 0.9);
-      background: #111111;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
     }
 
     .lightbox-caption {
-      margin-top: 14px;
       color: #d4af37;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: bold;
+      margin-top: 14px;
       text-align: center;
-      letter-spacing: 0.4px;
     }
 
     .lightbox-close {
       position: fixed;
-      top: 18px;
-      right: 28px;
+      top: 20px;
+      right: 30px;
       color: #d4af37;
-      font-size: 2.8rem;
+      font-size: 2.5rem;
       font-weight: bold;
       background: none;
       border: none;
       cursor: pointer;
       line-height: 1;
-      z-index: 10000;
-      padding: 4px 10px;
     }
 
     .lightbox-close:hover {
@@ -152,20 +142,12 @@
       color: #999999;
       font-size: 0.9rem;
     }
-
-    @media (max-width: 420px) {
-      .flyers {
-        grid-template-columns: 1fr;
-        padding: 16px;
-      }
-    }
   </style>
 </head>
 <body>
 
   <header class="header">
-    <!-- Replace src with your Grand Victoria Casino / WSOP Poker Room logo file -->
-    <img src="logo.png" alt="Grand Victoria Casino Elgin Poker Room Logo">
+    <img src="images/images/logo.jpeg" alt="Grand Victoria Casino Elgin Poker Room Logo">
   </header>
 
   <section class="banner">
@@ -174,35 +156,30 @@
   </section>
 
   <main class="flyers">
-    <!-- Replace flyer image paths below with your actual flyer image files -->
     <article class="flyer">
-      <img src="flyer-tuesday.jpg" alt="$150 Tuesdays Tournament" data-lightbox>
+      <img src="images/tuesday.png" alt="$150 Tuesdays Tournament">
     </article>
 
     <article class="flyer">
-      <img src="flyer-friday.jpg" alt="Nightly Friday Tournament" data-lightbox>
+      <img src="images/friday.png" alt="Nightly Friday Tournament">
     </article>
 
     <article class="flyer">
-      <img src="flyer-sunday-deepstack.jpg" alt="Sunday Deepstack Tournament" data-lightbox>
+      <img src="images/sunday.png" alt="Sunday Deepstack Tournament">
     </article>
 
     <article class="flyer">
-      <img src="flyer-saturday-monster.jpg" alt="First Saturday Monster Stack" data-lightbox>
+      <img src="images/monster-stack.png" alt="First Saturday Monster Stack">
     </article>
 
     <article class="flyer">
-      <img src="flyer-high-roller.jpg" alt="High Roller Tournament" data-lightbox>
-    </article>
-
-    <article class="flyer">
-      <img src="flyer-sunday-bounty.jpg" alt="Sunday Special Black Chip Bounty" data-lightbox>
+      <img src="images/high-roller.png" alt="High Roller Tournament">
     </article>
   </main>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
-    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close lightbox">&times;</button>
-    <img id="lightbox-img" class="lightbox-content" src="" alt="">
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close lightbox">&times;</button>
+    <img id="lightbox-img" class="lightbox-content" src="" alt="Expanded Tournament Flyer">
     <p id="lightbox-caption" class="lightbox-caption"></p>
   </div>
 
@@ -215,45 +192,34 @@
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxCaption = document.getElementById('lightbox-caption');
     const closeBtn = document.getElementById('lightbox-close');
-    const flyerImages = document.querySelectorAll('.flyer img');
 
-    function openLightbox(imgElement) {
-      const src = imgElement.currentSrc || imgElement.getAttribute('src');
-      if (!src) return;
-
-      lightboxImg.src = src;
-      lightboxImg.alt = imgElement.alt || 'Expanded Tournament Flyer';
-      lightboxCaption.textContent = imgElement.alt || '';
-      lightbox.classList.add('active');
-      document.body.classList.add('modal-open');
-    }
-
-    function hideLightbox() {
-      lightbox.classList.remove('active');
-      document.body.classList.remove('modal-open');
-      lightboxImg.removeAttribute('src');
-    }
-
-    flyerImages.forEach(function (img) {
+    document.querySelectorAll('.flyer img').forEach(function (img) {
       img.addEventListener('click', function () {
-        openLightbox(img);
+        lightboxImg.src = img.currentSrc || img.getAttribute('src');
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = img.alt;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
       });
     });
 
-    closeBtn.addEventListener('click', function (event) {
-      event.stopPropagation();
-      hideLightbox();
-    });
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeLightbox);
 
     lightbox.addEventListener('click', function (event) {
       if (event.target === lightbox) {
-        hideLightbox();
+        closeLightbox();
       }
     });
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && lightbox.classList.contains('active')) {
-        hideLightbox();
+        closeLightbox();
       }
     });
   </script>
