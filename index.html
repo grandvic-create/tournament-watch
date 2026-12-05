@@ -36,12 +36,12 @@
 
     .header {
       background: #ffffff;
-      padding: 20px 16px;
+      padding: 24px 16px;
       text-align: center;
     }
 
     .header img {
-      max-width: 520px;
+      max-width: 560px;
       width: 100%;
       height: auto;
       display: inline-block;
@@ -55,41 +55,38 @@
       border-bottom: 3px solid #d4af37;
     }
 
-    .banner h1 {
-      font-family: 'Poker Vladimir Nikolic', Georgia, serif;
+    .banner p {
+      font-family: 'Poker Vladimir Nikolic', Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.35rem, 3.8vw, 2.25rem);
       color: #d4af37;
-      font-size: clamp(1.7rem, 4.5vw, 2.75rem);
-      font-weight: normal;
-      letter-spacing: 1px;
-      line-height: 1.2;
       max-width: 850px;
       margin: 0 auto;
+      letter-spacing: 1.2px;
+      line-height: 1.3;
     }
 
     .flyers {
-      max-width: 1500px;
+      max-width: 1600px;
       margin: 0 auto;
       padding: 24px 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 22px;
     }
 
     .flyer {
       background: #111111;
       padding: 10px;
-      border: 2px solid #d4af37;
+      border: 3px solid #d4af37;
       border-radius: 12px;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
       display: flex;
       flex-direction: column;
     }
 
-    @media (hover: hover) {
-      .flyer:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
-      }
+    .flyer:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
     }
 
     .flyer img {
@@ -97,51 +94,51 @@
       display: block;
       border-radius: 8px;
       cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .flyer-footer {
-      margin-top: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 2px 2px 0;
+      gap: 8px;
+      padding-top: 10px;
+      margin-top: auto;
     }
 
     .flyer-title {
-      font-family: 'Poker Vladimir Nikolic', Georgia, serif;
+      font-family: 'Poker Vladimir Nikolic', Georgia, 'Times New Roman', serif;
       font-size: 1.05rem;
-      font-weight: normal;
-      letter-spacing: 0.5px;
-      color: #f0f0f0;
-      line-height: 1.25;
+      color: #f0d77b;
+      letter-spacing: 0.6px;
+      line-height: 1.2;
     }
 
     .btn-pdf {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       flex-shrink: 0;
       padding: 5px 10px;
-      border-radius: 6px;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-decoration: none;
+      border-radius: 5px;
       background: #d4af37;
       color: #0a0a0a;
       border: 1px solid #d4af37;
       white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.2s ease, transform 0.1s ease;
     }
 
-    .btn-pdf:hover,
+    .btn-pdf:hover {
+      background: #e5c14b;
+    }
+
     .btn-pdf:active {
-      background: #e5c352;
-      color: #000000;
+      transform: scale(0.97);
     }
 
-    /* Fullscreen Lightbox Viewer */
+    /* Mobile-Friendly Zoomable Lightbox Modal */
     .lightbox {
       display: none;
       position: fixed;
@@ -164,58 +161,58 @@
       gap: 10px;
       padding: 10px 14px;
       background: #141414;
-      border-bottom: 1px solid #2b2b2b;
+      border-bottom: 2px solid #d4af37;
       flex-shrink: 0;
     }
 
-    .lightbox-title-wrap {
+    .lightbox-meta {
       min-width: 0;
       flex: 1;
     }
 
     .lightbox-title {
-      font-family: 'Poker Vladimir Nikolic', Georgia, serif;
+      font-family: 'Poker Vladimir Nikolic', Georgia, 'Times New Roman', serif;
       color: #d4af37;
-      font-size: 1.05rem;
-      font-weight: normal;
-      letter-spacing: 0.5px;
+      font-size: 1.15rem;
+      letter-spacing: 0.8px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .lightbox-counter {
-      color: #999999;
-      font-size: 0.78rem;
+      color: #aaaaaa;
+      font-size: 0.75rem;
     }
 
     .lightbox-close {
-      background: #222222;
-      color: #d4af37;
-      border: 1px solid #d4af37;
+      background: #d4af37;
+      color: #0a0a0a;
+      border: none;
       border-radius: 6px;
-      padding: 6px 12px;
+      padding: 7px 14px;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 0.9rem;
       font-weight: bold;
       cursor: pointer;
       flex-shrink: 0;
+      touch-action: manipulation;
     }
 
     .lightbox-close:hover {
-      background: #d4af37;
-      color: #0a0a0a;
+      background: #ffffff;
     }
 
-    .lightbox-stage {
+    .lightbox-viewport {
       flex: 1;
+      width: 100%;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-x pan-y pinch-zoom;
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
     }
 
     .lightbox-content {
@@ -224,8 +221,9 @@
       height: auto;
       border: 2px solid #d4af37;
       border-radius: 8px;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
-      transition: width 0.2s ease, max-width 0.2s ease;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.85);
+      transform-origin: top left;
+      transition: width 0.15s ease;
       cursor: zoom-in;
       user-select: none;
     }
@@ -249,27 +247,28 @@
 
     .nav-btn {
       background: #222222;
-      color: #ffffff;
-      border: 1px solid #444444;
+      color: #d4af37;
+      border: 1px solid #d4af37;
       border-radius: 6px;
-      padding: 8px 14px;
+      padding: 8px 16px;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.85rem;
-      font-weight: bold;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
-      min-width: 92px;
+      touch-action: manipulation;
+      min-width: 100px;
     }
 
     .nav-btn:hover,
     .nav-btn:active {
-      border-color: #d4af37;
-      color: #d4af37;
+      background: #d4af37;
+      color: #0a0a0a;
     }
 
     .lightbox-hint {
       text-align: center;
-      color: #aaaaaa;
-      font-size: 0.78rem;
+      color: #bbbbbb;
+      font-size: 0.75rem;
       flex: 1;
     }
 
@@ -280,6 +279,23 @@
       border-top: 1px solid #222222;
       color: #999999;
       font-size: 0.85rem;
+      max-width: 100%;
+    }
+
+    .footer p {
+      max-width: 960px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 520px) {
+      .lightbox-hint {
+        display: none;
+      }
+
+      .nav-btn {
+        flex: 1;
+      }
     }
   </style>
 </head>
@@ -290,121 +306,116 @@
   </header>
 
   <section class="banner">
-    <h1>Poker Tournament Schedules &amp; Structures</h1>
+    <p>Poker Tournament Schedules &amp; Structures</p>
   </section>
 
   <main class="flyers">
-    <article class="flyer" data-index="0">
-      <img src="images/tuesday.png" alt="$150 Tuesdays Tournament" data-title="$150 Tuesdays Tournament">
+    <article class="flyer">
+      <img src="images/tuesday.png" alt="$150 Tuesdays Tournament" data-index="0">
       <div class="flyer-footer">
-        <div class="flyer-title">$150 Tuesdays Tournament</div>
-        <a class="btn-pdf" href="150_tuesdays_tournament.pdf" download>Download PDF</a>
+        <span class="flyer-title">$150 Tuesdays Tournament</span>
+        <a href="150_tuesdays_tournament.pdf" download class="btn-pdf">Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer" data-index="1">
-      <img src="images/friday.png" alt="Nightly Friday Tournament" data-title="Nightly Friday Tournament">
+    <article class="flyer">
+      <img src="images/friday.png" alt="Nightly Friday Tournament" data-index="1">
       <div class="flyer-footer">
-        <div class="flyer-title">Nightly Friday Tournament</div>
-        <a class="btn-pdf" href="nightly_friday_tournament.pdf" download>Download PDF</a>
+        <span class="flyer-title">Nightly Friday Tournament</span>
+        <a href="nightly_friday_tournament.pdf" download class="btn-pdf">Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer" data-index="2">
-      <img src="images/sunday.png" alt="Sunday Deepstack Tournament" data-title="Sunday Deepstack Tournament">
+    <article class="flyer">
+      <img src="images/sunday.png" alt="Sunday Deepstack Tournament" data-index="2">
       <div class="flyer-footer">
-        <div class="flyer-title">Sunday Deepstack Tournament</div>
-        <a class="btn-pdf" href="sunday_deepstack_tournament.pdf" download>Download PDF</a>
+        <span class="flyer-title">Sunday Deepstack Tournament</span>
+        <a href="sunday_deepstack_tournament.pdf" download class="btn-pdf">Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer" data-index="3">
-      <img src="images/monster-stack.png" alt="First Saturday Monster Stack" data-title="First Saturday Monster Stack">
+    <article class="flyer">
+      <img src="images/monster-stack.png" alt="First Saturday Monster Stack" data-index="3">
       <div class="flyer-footer">
-        <div class="flyer-title">First Saturday Monster Stack</div>
-        <a class="btn-pdf" href="first_saturday_monster_stack.pdf" download>Download PDF</a>
+        <span class="flyer-title">First Saturday Monster Stack</span>
+        <a href="first_saturday_monster_stack.pdf" download class="btn-pdf">Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer" data-index="4">
-      <img src="images/high-roller.png" alt="High Roller Tournament" data-title="High Roller Tournament">
+    <article class="flyer">
+      <img src="images/high-roller.png" alt="High Roller Tournament" data-index="4">
       <div class="flyer-footer">
-        <div class="flyer-title">High Roller Tournament</div>
-        <a class="btn-pdf" href="high_roller_tournament.pdf" download>Download PDF</a>
+        <span class="flyer-title">High Roller Tournament</span>
+        <a href="high_roller_tournament.pdf" download class="btn-pdf">Download PDF</a>
       </div>
     </article>
   </main>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
     <div class="lightbox-topbar">
-      <div class="lightbox-title-wrap">
-        <div id="lightbox-title" class="lightbox-title">Tournament Structure</div>
-        <div id="lightbox-counter" class="lightbox-counter">1 of 5</div>
+      <div class="lightbox-meta">
+        <div id="lightbox-caption" class="lightbox-title"></div>
+        <div id="lightbox-counter" class="lightbox-counter"></div>
       </div>
-      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close popup">Close &times;</button>
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close popup">&times; Close</button>
     </div>
 
-    <div id="lightbox-stage" class="lightbox-stage">
+    <div id="lightbox-viewport" class="lightbox-viewport">
       <img id="lightbox-img" class="lightbox-content" src="" alt="Expanded Tournament Flyer">
     </div>
 
     <div class="lightbox-bottombar">
-      <button type="button" id="prev-btn" class="nav-btn">&larr; Previous</button>
-      <div class="lightbox-hint">Pinch or double-tap to zoom</div>
-      <button type="button" id="next-btn" class="nav-btn">Next &rarr;</button>
+      <button type="button" id="prev-flyer" class="nav-btn" aria-label="Previous tournament">&larr; Previous</button>
+      <div class="lightbox-hint">Pinch or tap image to zoom &bull; Swipe for next</div>
+      <button type="button" id="next-flyer" class="nav-btn" aria-label="Next tournament">Next &rarr;</button>
     </div>
   </div>
 
   <footer class="footer">
-    <p>Must be 21 or older to gamble. Know When to Stop Before You Start.&reg; Gambling Problem? Call 1-800-GAMBLER.</p>
+    <p>Trademarks used herein are owned by Caesars Entertainment and its affiliated companies. Must be 21 or older to gamble. Know When to Stop Before You Start. &reg; If you or someone you know has a gambling problem; crisis counseling and referral services can be accessed by calling 1.800.GAMBLER (1.800.426.2537). &copy;2026, Caesars Entertainment.</p>
   </footer>
 
   <script>
-    (function () {
+    document.addEventListener('DOMContentLoaded', function () {
       const lightbox = document.getElementById('lightbox');
-      const lightboxStage = document.getElementById('lightbox-stage');
+      const lightboxViewport = document.getElementById('lightbox-viewport');
       const lightboxImg = document.getElementById('lightbox-img');
-      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxCaption = document.getElementById('lightbox-caption');
       const lightboxCounter = document.getElementById('lightbox-counter');
       const closeBtn = document.getElementById('lightbox-close');
-      const prevBtn = document.getElementById('prev-btn');
-      const nextBtn = document.getElementById('next-btn');
-
+      const prevBtn = document.getElementById('prev-flyer');
+      const nextBtn = document.getElementById('next-flyer');
       const flyerImages = Array.from(document.querySelectorAll('.flyer img'));
+
       let currentIndex = 0;
       let isZoomed = false;
-      let lastTapTime = 0;
       let touchStartX = 0;
       let touchStartY = 0;
 
-      function resetZoom() {
-        isZoomed = false;
-        lightboxImg.classList.remove('zoomed');
-        lightboxStage.scrollTop = 0;
-        lightboxStage.scrollLeft = 0;
-      }
-
-      function toggleZoom() {
-        isZoomed = !isZoomed;
-        lightboxImg.classList.toggle('zoomed', isZoomed);
-        if (!isZoomed) {
-          lightboxStage.scrollTop = 0;
-          lightboxStage.scrollLeft = 0;
+      function applyZoom(zoomed) {
+        isZoomed = zoomed;
+        if (isZoomed) {
+          lightboxImg.classList.add('zoomed');
+          lightboxViewport.style.justifyContent = 'flex-start';
+        } else {
+          lightboxImg.classList.remove('zoomed');
+          lightboxViewport.style.justifyContent = 'center';
+          lightboxViewport.scrollTop = 0;
+          lightboxViewport.scrollLeft = 0;
         }
       }
 
       function showSlide(index) {
-        if (!flyerImages.length) return;
+        if (flyerImages.length === 0) return;
         currentIndex = (index + flyerImages.length) % flyerImages.length;
         const img = flyerImages[currentIndex];
-        const src = img.currentSrc || img.getAttribute('src');
-        const title = img.getAttribute('data-title') || img.getAttribute('alt') || 'Tournament Structure';
+        const source = img.currentSrc || img.getAttribute('src');
 
-        resetZoom();
-        lightboxImg.src = src;
-        lightboxImg.alt = title;
-        lightboxTitle.textContent = title;
+        lightboxImg.src = source;
+        lightboxImg.alt = img.alt || 'Tournament Flyer';
+        lightboxCaption.textContent = img.alt || '';
         lightboxCounter.textContent = 'Tournament ' + (currentIndex + 1) + ' of ' + flyerImages.length;
+        applyZoom(false);
       }
 
       function openLightbox(index) {
@@ -416,13 +427,13 @@
       function closeLightbox() {
         lightbox.classList.remove('active');
         document.body.classList.remove('modal-open');
-        resetZoom();
         lightboxImg.src = '';
+        applyZoom(false);
       }
 
-      flyerImages.forEach(function (img, index) {
+      flyerImages.forEach(function (img, idx) {
         img.addEventListener('click', function () {
-          openLightbox(index);
+          openLightbox(idx);
         });
       });
 
@@ -434,29 +445,23 @@
         showSlide(currentIndex + 1);
       });
 
+      // Tap / click image to toggle zoom when not pinch-zoomed
       lightboxImg.addEventListener('click', function () {
-        toggleZoom();
+        applyZoom(!isZoomed);
       });
 
-      lightboxImg.addEventListener('touchend', function (e) {
-        if (e.touches.length > 0) return;
-        const now = Date.now();
-        if (now - lastTapTime < 300) {
-          e.preventDefault();
-          toggleZoom();
-        }
-        lastTapTime = now;
-      });
-
-      lightboxStage.addEventListener('touchstart', function (e) {
+      // Swipe left/right to navigate when not zoomed in
+      lightboxViewport.addEventListener('touchstart', function (e) {
         if (e.touches.length === 1) {
           touchStartX = e.touches[0].clientX;
           touchStartY = e.touches[0].clientY;
         }
       }, { passive: true });
 
-      lightboxStage.addEventListener('touchend', function (e) {
+      lightboxViewport.addEventListener('touchend', function (e) {
         if (isZoomed || e.changedTouches.length !== 1) return;
+        if (window.visualViewport && window.visualViewport.scale > 1.05) return;
+
         const deltaX = e.changedTouches[0].clientX - touchStartX;
         const deltaY = e.changedTouches[0].clientY - touchStartY;
 
@@ -471,23 +476,19 @@
 
       closeBtn.addEventListener('click', closeLightbox);
 
-      lightboxStage.addEventListener('click', function (event) {
-        if (event.target === lightboxStage) {
+      lightboxViewport.addEventListener('click', function (event) {
+        if (event.target === lightboxViewport) {
           closeLightbox();
         }
       });
 
       document.addEventListener('keydown', function (event) {
         if (!lightbox.classList.contains('active')) return;
-        if (event.key === 'Escape') {
-          closeLightbox();
-        } else if (event.key === 'ArrowLeft') {
-          showSlide(currentIndex - 1);
-        } else if (event.key === 'ArrowRight') {
-          showSlide(currentIndex + 1);
-        }
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') showSlide(currentIndex - 1);
+        if (event.key === 'ArrowRight') showSlide(currentIndex + 1);
       });
-    })();
+    });
   </script>
 
 </body>
