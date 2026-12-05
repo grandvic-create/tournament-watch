@@ -3,109 +3,292 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poker Championship Room</title>
 
-<title>Grand Victoria Casino Poker Tournaments</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
 
-:root{
-    --blue:#282c6d;
-    --gold:#c8a548;
-    --black:#101010;
-    --dark:#1c1c1c;
-}
-
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
 }
 
 body{
-    background:var(--black);
-    color:white;
-    font-family:Arial, Helvetica, sans-serif;
+background:#000;
+color:#fff;
+font-family:Arial, sans-serif;
 }
 
-/* HEADER */
+h1,h2,h3{
+font-family:'Cinzel',serif;
+}
 
 header{
-    background:white;
-    text-align:center;
-    padding:20px;
-    border-bottom:4px solid var(--gold);
+background:linear-gradient(135deg,#000,#111,#222);
+text-align:center;
+padding:60px 20px;
+border-bottom:3px solid gold;
 }
 
-.logo{
-    max-width:550px;
-    width:95%;
+header h1{
+font-size:4rem;
+color:gold;
 }
 
-/* NAVIGATION */
+header p{
+margin-top:10px;
+font-size:1.2rem;
+color:#ddd;
+}
 
 nav{
-    margin-top:20px;
+position:sticky;
+top:0;
+background:#111;
+z-index:1000;
+box-shadow:0 0 10px rgba(255,215,0,.5);
+}
+
+nav ul{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+list-style:none;
+}
+
+nav li{
+padding:20px;
 }
 
 nav a{
-    color:var(--blue);
-    font-weight:bold;
-    text-decoration:none;
-    margin:0 15px;
+text-decoration:none;
+color:white;
+font-weight:bold;
+transition:.3s;
 }
 
 nav a:hover{
-    color:var(--gold);
+color:gold;
 }
-
-/* HERO */
 
 .hero{
-    text-align:center;
-    padding:100px 20px;
-    background:
-    linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
-    url("https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1600");
-
-    background-size:cover;
-    background-position:center;
+height:70vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1606166325683-e6deb697d301?auto=format&fit=crop&w=1400&q=80");
+background-size:cover;
+background-position:center;
 }
 
-.hero h1{
-    color:var(--gold);
-    font-size:3rem;
+.hero-content h2{
+font-size:3rem;
+color:gold;
 }
 
-.hero p{
-    font-size:1.2rem;
-    margin-top:15px;
+.hero-content p{
+font-size:1.2rem;
+margin-top:15px;
 }
 
-/* SECTION */
+.button{
+display:inline-block;
+margin-top:25px;
+padding:15px 35px;
+background:gold;
+color:black;
+font-weight:bold;
+border-radius:30px;
+text-decoration:none;
+}
 
 section{
-    padding:70px 8%;
+padding:80px 20px;
 }
 
 .section-title{
-    text-align:center;
-    color:var(--gold);
-    font-size:2.2rem;
-    margin-bottom:40px;
+text-align:center;
+font-size:2.5rem;
+color:gold;
+margin-bottom:40px;
 }
 
-/* TOURNAMENT FLYERS */
+.countdown{
+max-width:900px;
+margin:auto;
+text-align:center;
+background:#111;
+padding:40px;
+border:2px solid gold;
+border-radius:15px;
+}
 
-.flyer-grid{
+#timer{
+font-size:2rem;
+margin-top:20px;
+color:gold;
+font-weight:bold;
+}
 
+table{
+width:100%;
+max-width:1000px;
+margin:auto;
+border-collapse:collapse;
+}
+
+th{
+background:gold;
+color:black;
+}
+
+th,td{
+padding:15px;
+border:1px solid #444;
+text-align:center;
+}
+
+tr:nth-child(even){
+background:#1a1a1a;
+}
+
+.leaderboard{
+max-width:800px;
+margin:auto;
+}
+
+.player{
+background:#111;
+padding:20px;
+margin-bottom:10px;
+border-left:5px solid gold;
+}
+
+.gallery{
 display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
 
-grid-template-columns:
-repeat(auto-fit, minmax(320px,1fr));
+.gallery img{
+width:100%;
+height:400px;
+object-fit:cover;
+border:3px solid gold;
+border-radius:10px;
+transition:.3s;
+}
 
-gap:30px;
+.gallery img:hover{
+transform:scale(1.03);
+}
+
+footer{
+background:#111;
+text-align:center;
+padding:30px;
+border-top:3px solid gold;
+}
+
+@media(max-width:768px){
+
+header h1{
+font-size:2.5rem;
+}
+
+.hero-content h2{
+font-size:2rem;
+}
+
+#timer{
+font-size:1.3rem;
+}
 
 }
 
-.flyer-card{
+</style>
+</head>
 
+<body>
+
+<header>
+<h1>♠ POKER CHAMPIONSHIP ROOM ♠</h1>
+<p>Premium Poker • Daily Tournaments • Big Guarantees</p>
+</header>
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#countdown">Countdown</a></li>
+<li><a href="#tournaments">Tournaments</a></li>
+<li><a href="#champions">Champions</a></li>
+<li><a href="#gallery">Flyers</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h2>Play Like A Champion</h2>
+<p>Compete in our premier poker tournaments every week.</p>
+<a href="#tournaments" class="button">View Schedule</a>
+</div>
+</section>
+
+<section id="countdown">
+<h2 class="section-title">⏰ Next Major Tournament</h2>
+
+<div class="countdown">
+<h3>Saturday Championship Event</h3>
+<div id="timer"></div>
+</div>
+</section>
+
+<section id="tournaments">
+<h2 class="section-title">🏆 Tournament Schedule</h2>
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>Event</th>
+<th>Buy In</th>
+<th>Guaranteed Prize Pool</th>
+<th>Time</th>
+</tr>
+
+<tr>
+<td>Dec 12</td>
+<td>Saturday Championship</td>
+<td>$250</td>
+<td>$10,000 GTD</td>
+<td>12 PM</td>
+</tr>
+
+<tr>
+<td>Dec 15</td>
+<td>Deep Stack Series</td>
+<td>$150</td>
+<td>$5,000 GTD</td>
+<td>7 PM</td>
+</tr>
+
+<tr>
+<td>Dec 18</td>
+<td>Mega Stack Weekend</td>
+<td>$300</td>
+<td>$20,000 GTD</td>
+<td>1 PM</td>
+</tr>
+
+<tr>
+<td>Dec 20</td>
+<td>Holiday Championship</td>
+<td>$500</td>
+<td>$30,000 GTD</
