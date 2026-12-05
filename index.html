@@ -1,78 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Poker Tournament Flyers</title>
 
 <style>
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
 body{
-background:#000;
+background:black;
 color:white;
 font-family:Arial,sans-serif;
-}
-
-#loader{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:#000;
-display:flex;
-justify-content:center;
-align-items:center;
-flex-direction:column;
-z-index:9999;
-}
-
-#loader h1{
-font-size:4rem;
-color:#D4AF37;
-}
-
-#loader p{
-margin-top:10px;
+margin:0;
 }
 
 header{
 text-align:center;
-padding:40px 20px;
-border-bottom:3px solid #D4AF37;
+padding:30px;
+border-bottom:3px solid gold;
 }
 
 header h1{
+color:gold;
 font-size:3rem;
-color:#D4AF37;
 }
 
 .gallery{
-padding:40px;
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-gap:25px;
-max-width:1600px;
-margin:auto;
+gap:20px;
+padding:20px;
 }
 
 .gallery img{
 width:100%;
-border:4px solid #D4AF37;
-border-radius:12px;
+border:3px solid gold;
+border-radius:10px;
 cursor:pointer;
-transition:.3s;
-}
-
-.gallery img:hover{
-transform:scale(1.03);
 }
 
 #lightbox{
@@ -85,31 +50,48 @@ height:100%;
 background:rgba(0,0,0,.95);
 justify-content:center;
 align-items:center;
-z-index:99999;
-padding:20px;
 }
 
 #lightbox img{
 max-width:95%;
 max-height:95%;
-border:4px solid #D4AF37;
-border-radius:12px;
 }
 
 </style>
 </head>
+
 <body>
 
-<div id="loader">
-<h1>♠ POKER ♠</h1>
-<p>Loading Tournament Flyers...</p>
-</div>
-
 <header>
-<h1>♠ POKER TOURNAMENT FLYERS ♠</h1>
+<h1>♠ Poker Tournament Flyers ♠</h1>
 </header>
 
 <div class="gallery">
 
 <img src="images/tuesday.png" onclick="openLightbox(this.src)">
-<
+<img src="images/friday.png" onclick="openLightbox(this.src)">
+<img src="images/sunday.png" onclick="openLightbox(this.src)">
+<img src="images/monster-stack.png" onclick="openLightbox(this.src)">
+<img src="images/high-roller.png" onclick="openLightbox(this.src)">
+
+</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+<img id="lightbox-image">
+</div>
+
+<script>
+
+function openLightbox(src){
+document.getElementById('lightbox').style.display='flex';
+document.getElementById('lightbox-image').src=src;
+}
+
+function closeLightbox(){
+document.getElementById('lightbox').style.display='none';
+}
+
+</script>
+
+</body>
+</html>
