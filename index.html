@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Poker Room Tournament Center</title>
+<title>Poker Tournament Center</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
 
@@ -14,18 +14,23 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
+}
+
+html{
 scroll-behavior:smooth;
 }
 
 body{
 background:#050505;
 color:white;
-font-family:Arial,sans-serif;
+font-family:'Montserrat',sans-serif;
 }
 
+/* HEADER */
+
 header{
-background:linear-gradient(135deg,#000,#111,#1a1a1a);
-padding:60px 20px;
+background:linear-gradient(135deg,#000,#101010);
+padding:70px 20px;
 text-align:center;
 border-bottom:4px solid #D4AF37;
 }
@@ -37,16 +42,18 @@ color:#D4AF37;
 }
 
 header p{
-font-size:1.2rem;
 margin-top:15px;
+font-size:1.2rem;
 }
 
+/* NAV */
+
 nav{
-background:#111;
 position:sticky;
 top:0;
-z-index:100;
-box-shadow:0 0 15px rgba(212,175,55,.3);
+z-index:1000;
+background:#111;
+border-bottom:1px solid #333;
 }
 
 nav ul{
@@ -61,24 +68,29 @@ padding:20px;
 }
 
 nav a{
-color:white;
 text-decoration:none;
-font-weight:bold;
+color:white;
+font-weight:600;
 }
 
 nav a:hover{
 color:#D4AF37;
 }
 
+/* HERO */
+
 .hero{
 height:70vh;
 display:flex;
-align-items:center;
 justify-content:center;
+align-items:center;
 text-align:center;
+padding:20px;
+
 background:
 linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.8)),
 url("https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1600&q=80");
+
 background-size:cover;
 background-position:center;
 }
@@ -90,43 +102,49 @@ color:#D4AF37;
 }
 
 .hero p{
+padding-top:15px;
 font-size:1.2rem;
-margin-top:15px;
 }
+
+/* COMMON */
 
 section{
 padding:80px 20px;
 }
 
 .section-title{
+font-family:'Cinzel',serif;
 text-align:center;
 font-size:2.5rem;
 margin-bottom:40px;
 color:#D4AF37;
-font-family:'Cinzel',serif;
 }
 
-#countdown-box{
+/* COUNTDOWN */
+
+.countdown{
 max-width:900px;
 margin:auto;
 background:#111;
-padding:35px;
-border:2px solid #D4AF37;
+padding:40px;
 border-radius:15px;
+border:2px solid #D4AF37;
 text-align:center;
 }
 
 #timer{
 font-size:2rem;
-color:#D4AF37;
 font-weight:bold;
-margin-top:15px;
+color:#D4AF37;
+margin-top:20px;
 }
 
+/* TABLE */
+
 .schedule{
-max-width:1100px;
-margin:auto;
 overflow-x:auto;
+max-width:1200px;
+margin:auto;
 }
 
 table{
@@ -139,7 +157,7 @@ background:#D4AF37;
 color:black;
 }
 
-th,td{
+td,th{
 padding:15px;
 border:1px solid #444;
 text-align:center;
@@ -149,10 +167,12 @@ tr:nth-child(even){
 background:#151515;
 }
 
+/* CARDS */
+
 .cards{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:20px;
+gap:25px;
 max-width:1200px;
 margin:auto;
 }
@@ -160,10 +180,86 @@ margin:auto;
 .card{
 background:#111;
 padding:25px;
+border-radius:12px;
 border-left:5px solid #D4AF37;
-border-radius:10px;
 }
 
 .card h3{
 color:#D4AF37;
-margin-
+margin-bottom:10px;
+}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+max-width:1500px;
+margin:auto;
+}
+
+.gallery img{
+width:100%;
+border-radius:12px;
+border:4px solid #D4AF37;
+cursor:pointer;
+transition:.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.03);
+}
+
+/* LIGHTBOX */
+
+#lightbox{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.95);
+justify-content:center;
+align-items:center;
+z-index:9999;
+padding:20px;
+}
+
+#lightbox img{
+max-width:95%;
+max-height:95%;
+border:4px solid #D4AF37;
+border-radius:12px;
+}
+
+/* FOOTER */
+
+footer{
+background:#111;
+text-align:center;
+padding:30px;
+border-top:4px solid #D4AF37;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+header h1{
+font-size:2.2rem;
+}
+
+.hero h2{
+font-size:2rem;
+}
+
+#timer{
+font-size:1.2rem;
+}
+
+}
+
+</style>
+</head>
