@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>Grand Victoria Poker</title>
   <style>
     * {
@@ -16,16 +16,21 @@
       font-family: Arial, Helvetica, sans-serif;
       color: #ffffff;
       line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body.modal-open {
+      overflow: hidden;
     }
 
     .header {
       background: #ffffff;
-      padding: 30px 20px;
+      padding: 20px 16px;
       text-align: center;
     }
 
     .header img {
-      max-width: 600px;
+      max-width: 560px;
       width: 100%;
       height: auto;
       display: inline-block;
@@ -33,7 +38,7 @@
 
     .banner {
       text-align: center;
-      padding: 40px 20px;
+      padding: 28px 16px;
       background: #111111;
       border-top: 3px solid #d4af37;
       border-bottom: 3px solid #d4af37;
@@ -41,13 +46,13 @@
 
     .banner h1 {
       color: #d4af37;
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin-bottom: 10px;
+      font-size: clamp(1.75rem, 5vw, 3rem);
+      margin-bottom: 8px;
       letter-spacing: 0.5px;
     }
 
     .banner p {
-      font-size: 1.1rem;
+      font-size: clamp(1rem, 3vw, 1.15rem);
       color: #dddddd;
       max-width: 750px;
       margin: 0 auto;
@@ -56,10 +61,10 @@
     .flyers {
       max-width: 1600px;
       margin: 0 auto;
-      padding: 30px;
+      padding: 20px 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 25px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 20px;
     }
 
     .flyer {
@@ -67,80 +72,254 @@
       padding: 12px;
       border: 3px solid #d4af37;
       border-radius: 12px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .flyer:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
     }
 
     .flyer img {
       width: 100%;
+      height: auto;
       display: block;
       border-radius: 8px;
       cursor: pointer;
     }
 
+    .flyer-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-view,
+    .btn-download {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      min-height: 44px;
+      text-align: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-view {
+      background: #1c1c1c;
+      color: #d4af37;
+      border: 1.5px solid #d4af37;
+    }
+
+    .btn-view:hover,
+    .btn-view:active {
+      background: #d4af37;
+      color: #000000;
+    }
+
+    .btn-download {
+      background: #d4af37;
+      color: #000000;
+      border: 1.5px solid #d4af37;
+    }
+
+    .btn-download:hover,
+    .btn-download:active {
+      background: #e5c352;
+      border-color: #e5c352;
+    }
+
+    /* Mobile-friendly Zoomable Lightbox */
     .lightbox {
       display: none;
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(0, 0, 0, 0.96);
       z-index: 9999;
-      align-items: center;
-      justify-content: center;
       flex-direction: column;
-      padding: 20px;
     }
 
     .lightbox.active {
       display: flex;
     }
 
-    .lightbox-content {
-      max-width: 90vw;
-      max-height: 82vh;
-      object-fit: contain;
-      border: 3px solid #d4af37;
-      border-radius: 10px;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    .lightbox-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #141414;
+      border-bottom: 1px solid #333333;
+      flex-shrink: 0;
+    }
+
+    .lightbox-title-wrap {
+      min-width: 0;
+      flex: 1;
     }
 
     .lightbox-caption {
-      margin-top: 14px;
       color: #d4af37;
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       font-weight: bold;
-      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lightbox-counter {
+      color: #aaaaaa;
+      font-size: 0.78rem;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .zoom-btn,
+    .lightbox-close {
+      background: #222222;
+      color: #ffffff;
+      border: 1px solid #555555;
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      min-width: 40px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-btn:hover,
+    .zoom-btn:active {
+      background: #333333;
+      border-color: #d4af37;
+      color: #d4af37;
     }
 
     .lightbox-close {
-      position: fixed;
-      top: 20px;
-      right: 30px;
-      color: #d4af37;
-      font-size: 2.5rem;
-      font-weight: bold;
-      background: none;
-      border: none;
-      cursor: pointer;
+      background: #d4af37;
+      color: #000000;
+      border-color: #d4af37;
+      font-size: 1.35rem;
       line-height: 1;
     }
 
-    .lightbox-close:hover {
-      color: #ffffff;
+    .lightbox-viewport {
+      position: relative;
+      flex: 1;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y pinch-zoom;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox-content {
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      border: 2px solid #d4af37;
+      border-radius: 8px;
+      transition: width 0.2s ease, max-width 0.2s ease;
+      transform-origin: top center;
+    }
+
+    .lightbox-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #141414;
+      border-top: 1px solid #333333;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background: #222222;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      min-height: 42px;
+      min-width: 95px;
+    }
+
+    .nav-btn:hover,
+    .nav-btn:active {
+      background: #d4af37;
+      color: #000000;
+    }
+
+    .lightbox-hint {
+      text-align: center;
+      color: #bbbbbb;
+      font-size: 0.8rem;
+      flex: 1;
     }
 
     .footer {
       text-align: center;
-      padding: 25px 20px;
+      padding: 24px 16px;
       background: #111111;
       border-top: 1px solid #222222;
       color: #999999;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        padding: 16px 12px;
+      }
+
+      .banner {
+        padding: 22px 12px;
+      }
+
+      .flyers {
+        padding: 14px 12px;
+        gap: 16px;
+      }
+
+      .flyer {
+        padding: 10px;
+      }
+
+      .lightbox-viewport {
+        padding: 10px;
+      }
+
+      .lightbox-hint {
+        display: none;
+      }
+
+      .nav-btn {
+        flex: 1;
+      }
     }
   </style>
 </head>
@@ -157,30 +336,69 @@
 
   <main class="flyers">
     <article class="flyer">
-      <img src="images/tuesday.png" alt="$150 Tuesdays Tournament">
+      <img src="images/tuesday.png" alt="$150 Tuesdays Tournament" data-index="0">
+      <div class="flyer-actions">
+        <button type="button" class="btn-view" data-index="0">View &amp; Zoom</button>
+        <a href="150_tuesdays_tournament.pdf" download class="btn-download">Download PDF</a>
+      </div>
     </article>
 
     <article class="flyer">
-      <img src="images/friday.png" alt="Nightly Friday Tournament">
+      <img src="images/friday.png" alt="Nightly Friday Tournament" data-index="1">
+      <div class="flyer-actions">
+        <button type="button" class="btn-view" data-index="1">View &amp; Zoom</button>
+        <a href="nightly_friday_tournament.pdf" download class="btn-download">Download PDF</a>
+      </div>
     </article>
 
     <article class="flyer">
-      <img src="images/sunday.png" alt="Sunday Deepstack Tournament">
+      <img src="images/sunday.png" alt="Sunday Deepstack Tournament" data-index="2">
+      <div class="flyer-actions">
+        <button type="button" class="btn-view" data-index="2">View &amp; Zoom</button>
+        <a href="sunday_deepstack_tournament.pdf" download class="btn-download">Download PDF</a>
+      </div>
     </article>
 
     <article class="flyer">
-      <img src="images/monster-stack.png" alt="First Saturday Monster Stack">
+      <img src="images/monster-stack.png" alt="First Saturday of the Month Monster Stack" data-index="3">
+      <div class="flyer-actions">
+        <button type="button" class="btn-view" data-index="3">View &amp; Zoom</button>
+        <a href="first_saturday_monster_stack.pdf" download class="btn-download">Download PDF</a>
+      </div>
     </article>
 
     <article class="flyer">
-      <img src="images/high-roller.png" alt="High Roller Tournament">
+      <img src="images/high-roller.png" alt="High Roller Tournament" data-index="4">
+      <div class="flyer-actions">
+        <button type="button" class="btn-view" data-index="4">View &amp; Zoom</button>
+        <a href="high_roller_tournament.pdf" download class="btn-download">Download PDF</a>
+      </div>
     </article>
   </main>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded Tournament Flyer">
-    <button id="lightbox-close" class="lightbox-close" aria-label="Close lightbox">&times;</button>
-    <img id="lightbox-img" class="lightbox-content" src="" alt="">
-    <p id="lightbox-caption" class="lightbox-caption"></p>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-toolbar">
+      <div class="lightbox-title-wrap">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+        <div id="lightbox-counter" class="lightbox-counter"></div>
+      </div>
+      <div class="lightbox-controls">
+        <button type="button" class="zoom-btn" id="zoom-out" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="zoom-btn" id="zoom-reset" aria-label="Reset zoom">100%</button>
+        <button type="button" class="zoom-btn" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" class="lightbox-close" id="lightbox-close-btn" aria-label="Close popup">&times;</button>
+      </div>
+    </div>
+
+    <div id="lightbox-viewport" class="lightbox-viewport">
+      <img id="lightbox-img" class="lightbox-content" src="" alt="Expanded Tournament Flyer">
+    </div>
+
+    <div class="lightbox-nav-bar">
+      <button type="button" class="nav-btn" id="prev-flyer">&larr; Previous</button>
+      <div class="lightbox-hint">Pinch, swipe, or use + / &minus; to zoom &bull; Drag to scroll</div>
+      <button type="button" class="nav-btn" id="next-flyer">Next &rarr;</button>
+    </div>
   </div>
 
   <footer class="footer">
@@ -191,36 +409,127 @@
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxCaption = document.getElementById('lightbox-caption');
-    const closeBtn = document.getElementById('lightbox-close');
-    const flyerImages = document.querySelectorAll('.flyer img');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const lightboxViewport = document.getElementById('lightbox-viewport');
+    const zoomResetBtn = document.getElementById('zoom-reset');
+    const flyerImages = Array.from(document.querySelectorAll('.flyer img'));
 
-    flyerImages.forEach(function (img) {
-      img.addEventListener('click', function () {
-        lightboxImg.src = img.currentSrc || img.getAttribute('src');
-        lightboxImg.alt = img.alt;
-        lightboxCaption.textContent = img.alt;
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      });
-    });
+    let currentIndex = 0;
+    let currentZoom = 100;
+
+    function applyZoom(zoomLevel) {
+      currentZoom = Math.min(250, Math.max(100, zoomLevel));
+      zoomResetBtn.textContent = currentZoom + '%';
+
+      if (currentZoom === 100) {
+        lightboxImg.style.width = '100%';
+        lightboxImg.style.maxWidth = '900px';
+      } else {
+        lightboxImg.style.maxWidth = 'none';
+        lightboxImg.style.width = currentZoom + '%';
+      }
+    }
+
+    function showFlyer(index) {
+      currentIndex = (index + flyerImages.length) % flyerImages.length;
+      const img = flyerImages[currentIndex];
+      lightboxImg.src = img.currentSrc || img.getAttribute('src');
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = img.alt;
+      lightboxCounter.textContent = 'Tournament ' + (currentIndex + 1) + ' of ' + flyerImages.length;
+      applyZoom(100);
+      lightboxViewport.scrollTop = 0;
+      lightboxViewport.scrollLeft = 0;
+    }
+
+    function openLightbox(index) {
+      showFlyer(index);
+      lightbox.classList.add('active');
+      document.body.classList.add('modal-open');
+    }
 
     function closeLightbox() {
       lightbox.classList.remove('active');
-      lightboxImg.src = '';
-      document.body.style.overflow = '';
+      document.body.classList.remove('modal-open');
+      applyZoom(100);
     }
 
-    closeBtn.addEventListener('click', closeLightbox);
+    flyerImages.forEach(function (img, idx) {
+      img.addEventListener('click', function () {
+        openLightbox(idx);
+      });
+    });
 
-    lightbox.addEventListener('click', function (event) {
-      if (event.target === lightbox) {
+    document.querySelectorAll('.btn-view').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = parseInt(btn.getAttribute('data-index'), 10);
+        openLightbox(idx);
+      });
+    });
+
+    document.getElementById('prev-flyer').addEventListener('click', function () {
+      showFlyer(currentIndex - 1);
+    });
+
+    document.getElementById('next-flyer').addEventListener('click', function () {
+      showFlyer(currentIndex + 1);
+    });
+
+    document.getElementById('zoom-in').addEventListener('click', function () {
+      applyZoom(currentZoom + 35);
+    });
+
+    document.getElementById('zoom-out').addEventListener('click', function () {
+      applyZoom(currentZoom - 35);
+    });
+
+    zoomResetBtn.addEventListener('click', function () {
+      applyZoom(100);
+      lightboxViewport.scrollTop = 0;
+      lightboxViewport.scrollLeft = 0;
+    });
+
+    document.getElementById('lightbox-close-btn').addEventListener('click', closeLightbox);
+
+    lightboxViewport.addEventListener('click', function (event) {
+      if (event.target === lightboxViewport) {
         closeLightbox();
       }
     });
 
+    // Mobile swipe navigation when at 100% zoom
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    lightboxViewport.addEventListener('touchstart', function (event) {
+      if (event.touches.length === 1) {
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    lightboxViewport.addEventListener('touchend', function (event) {
+      if (currentZoom === 100 && event.changedTouches.length === 1) {
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        const deltaY = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(deltaX) > 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+          if (deltaX < 0) {
+            showFlyer(currentIndex + 1);
+          } else {
+            showFlyer(currentIndex - 1);
+          }
+        }
+      }
+    }, { passive: true });
+
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && lightbox.classList.contains('active')) {
+      if (!lightbox.classList.contains('active')) return;
+      if (event.key === 'Escape') {
         closeLightbox();
+      } else if (event.key === 'ArrowLeft') {
+        showFlyer(currentIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        showFlyer(currentIndex + 1);
       }
     });
   </script>
