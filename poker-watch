@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Poker Championship Room</title>
+
+<title>Poker Room Tournament Center</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -17,39 +18,35 @@ scroll-behavior:smooth;
 }
 
 body{
-background:#000;
-color:#fff;
-font-family:Arial, sans-serif;
-}
-
-h1,h2,h3{
-font-family:'Cinzel',serif;
+background:#050505;
+color:white;
+font-family:Arial,sans-serif;
 }
 
 header{
-background:linear-gradient(135deg,#000,#111,#222);
-text-align:center;
+background:linear-gradient(135deg,#000,#111,#1a1a1a);
 padding:60px 20px;
-border-bottom:3px solid gold;
+text-align:center;
+border-bottom:4px solid #D4AF37;
 }
 
 header h1{
+font-family:'Cinzel',serif;
 font-size:4rem;
-color:gold;
+color:#D4AF37;
 }
 
 header p{
-margin-top:10px;
 font-size:1.2rem;
-color:#ddd;
+margin-top:15px;
 }
 
 nav{
+background:#111;
 position:sticky;
 top:0;
-background:#111;
-z-index:1000;
-box-shadow:0 0 10px rgba(255,215,0,.5);
+z-index:100;
+box-shadow:0 0 15px rgba(212,175,55,.3);
 }
 
 nav ul{
@@ -64,49 +61,37 @@ padding:20px;
 }
 
 nav a{
-text-decoration:none;
 color:white;
+text-decoration:none;
 font-weight:bold;
-transition:.3s;
 }
 
 nav a:hover{
-color:gold;
+color:#D4AF37;
 }
 
 .hero{
 height:70vh;
 display:flex;
-justify-content:center;
 align-items:center;
+justify-content:center;
 text-align:center;
-padding:20px;
 background:
-linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
-url("https://images.unsplash.com/photo-1606166325683-e6deb697d301?auto=format&fit=crop&w=1400&q=80");
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.8)),
+url("https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1600&q=80");
 background-size:cover;
 background-position:center;
 }
 
-.hero-content h2{
-font-size:3rem;
-color:gold;
+.hero h2{
+font-family:'Cinzel',serif;
+font-size:3.5rem;
+color:#D4AF37;
 }
 
-.hero-content p{
+.hero p{
 font-size:1.2rem;
 margin-top:15px;
-}
-
-.button{
-display:inline-block;
-margin-top:25px;
-padding:15px 35px;
-background:gold;
-color:black;
-font-weight:bold;
-border-radius:30px;
-text-decoration:none;
 }
 
 section{
@@ -116,36 +101,41 @@ padding:80px 20px;
 .section-title{
 text-align:center;
 font-size:2.5rem;
-color:gold;
 margin-bottom:40px;
+color:#D4AF37;
+font-family:'Cinzel',serif;
 }
 
-.countdown{
+#countdown-box{
 max-width:900px;
 margin:auto;
-text-align:center;
 background:#111;
-padding:40px;
-border:2px solid gold;
+padding:35px;
+border:2px solid #D4AF37;
 border-radius:15px;
+text-align:center;
 }
 
 #timer{
 font-size:2rem;
-margin-top:20px;
-color:gold;
+color:#D4AF37;
 font-weight:bold;
+margin-top:15px;
+}
+
+.schedule{
+max-width:1100px;
+margin:auto;
+overflow-x:auto;
 }
 
 table{
 width:100%;
-max-width:1000px;
-margin:auto;
 border-collapse:collapse;
 }
 
 th{
-background:gold;
+background:#D4AF37;
 color:black;
 }
 
@@ -156,33 +146,41 @@ text-align:center;
 }
 
 tr:nth-child(even){
-background:#1a1a1a;
+background:#151515;
 }
 
-.leaderboard{
-max-width:800px;
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+max-width:1200px;
 margin:auto;
 }
 
-.player{
+.card{
 background:#111;
-padding:20px;
+padding:25px;
+border-left:5px solid #D4AF37;
+border-radius:10px;
+}
+
+.card h3{
+color:#D4AF37;
 margin-bottom:10px;
-border-left:5px solid gold;
 }
 
 .gallery{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-gap:20px;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:25px;
+max-width:1500px;
+margin:auto;
 }
 
 .gallery img{
 width:100%;
-height:400px;
-object-fit:cover;
-border:3px solid gold;
-border-radius:10px;
+border-radius:12px;
+border:4px solid #D4AF37;
 transition:.3s;
 }
 
@@ -192,18 +190,18 @@ transform:scale(1.03);
 
 footer{
 background:#111;
-text-align:center;
 padding:30px;
-border-top:3px solid gold;
+text-align:center;
+border-top:4px solid #D4AF37;
 }
 
 @media(max-width:768px){
 
 header h1{
-font-size:2.5rem;
+font-size:2.2rem;
 }
 
-.hero-content h2{
+.hero h2{
 font-size:2rem;
 }
 
@@ -211,84 +209,207 @@ font-size:2rem;
 font-size:1.3rem;
 }
 
+.gallery{
+grid-template-columns:1fr;
 }
 
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>♠ POKER CHAMPIONSHIP ROOM ♠</h1>
-<p>Premium Poker • Daily Tournaments • Big Guarantees</p>
+
+<h1>♠ POKER ROOM TOURNAMENT CENTER ♠</h1>
+
+<p>Weekly Tournaments • Deep Stacks • High Rollers</p>
+
 </header>
 
 <nav>
+
 <ul>
 <li><a href="#home">Home</a></li>
 <li><a href="#countdown">Countdown</a></li>
-<li><a href="#tournaments">Tournaments</a></li>
-<li><a href="#champions">Champions</a></li>
-<li><a href="#gallery">Flyers</a></li>
+<li><a href="#schedule">Schedule</a></li>
+<li><a href="#featured">Featured Events</a></li>
+<li><a href="#flyers">Flyers</a></li>
 </ul>
+
 </nav>
 
 <section class="hero" id="home">
-<div class="hero-content">
-<h2>Play Like A Champion</h2>
-<p>Compete in our premier poker tournaments every week.</p>
-<a href="#tournaments" class="button">View Schedule</a>
+
+<div>
+<h2>Play For Bigger Prizes</h2>
+<p>Your destination for championship poker tournaments.</p>
 </div>
+
 </section>
 
 <section id="countdown">
-<h2 class="section-title">⏰ Next Major Tournament</h2>
 
-<div class="countdown">
-<h3>Saturday Championship Event</h3>
+<h2 class="section-title">🔥 Next Featured Event</h2>
+
+<div id="countdown-box">
+
+<h3>Monster Stack Tournament</h3>
+
 <div id="timer"></div>
+
 </div>
+
 </section>
 
-<section id="tournaments">
-<h2 class="section-title">🏆 Tournament Schedule</h2>
+<section id="schedule">
+
+<h2 class="section-title">Tournament Schedule</h2>
+
+<div class="schedule">
 
 <table>
 
 <tr>
-<th>Date</th>
-<th>Event</th>
-<th>Buy In</th>
-<th>Guaranteed Prize Pool</th>
-<th>Time</th>
+<th>Tournament</th>
+<th>Day</th>
+<th>Buy-In</th>
+<th>Starting Time</th>
+<th>Starting Chips</th>
 </tr>
 
 <tr>
-<td>Dec 12</td>
-<td>Saturday Championship</td>
-<td>$250</td>
-<td>$10,000 GTD</td>
-<td>12 PM</td>
-</tr>
-
-<tr>
-<td>Dec 15</td>
-<td>Deep Stack Series</td>
+<td>Tuesday Tournament</td>
+<td>Every Tuesday</td>
 <td>$150</td>
-<td>$5,000 GTD</td>
-<td>7 PM</td>
+<td>5:00 PM</td>
+<td>20,000</td>
 </tr>
 
 <tr>
-<td>Dec 18</td>
-<td>Mega Stack Weekend</td>
+<td>Nightly Friday Tournament</td>
+<td>Every Friday</td>
+<td>$250</td>
+<td>6:00 PM</td>
+<td>25,000</td>
+</tr>
+
+<tr>
+<td>Sunday Deepstack</td>
+<td>Every Sunday</td>
 <td>$300</td>
-<td>$20,000 GTD</td>
-<td>1 PM</td>
+<td>12:00 PM</td>
+<td>30,000</td>
 </tr>
 
 <tr>
-<td>Dec 20</td>
-<td>Holiday Championship</td>
-<td>$500</td>
-<td>$30,000 GTD</
+<td>Monster Stack</td>
+<td>First Saturday Monthly</td>
+<td>$600</td>
+<td>11:30 AM</td>
+<td>40,000</td>
+</tr>
+
+<tr>
+<td>High Roller</td>
+<td>Special Event</td>
+<td>$1,150</td>
+<td>11:30 AM</td>
+<td>40,000</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<section id="featured">
+
+<h2 class="section-title">Featured Events</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🐉 Monster Stack</h3>
+<p>Buy-In: $600</p>
+<p>40,000 Starting Chips</p>
+<p>30 Minute Levels</p>
+<p>First Saturday Every Month</p>
+</div>
+
+<div class="card">
+<h3>💎 High Roller</h3>
+<p>Buy-In: $1,150</p>
+<p>40,000 Starting Chips</p>
+<p>30 Minute Levels</p>
+<p>Premier Championship Event</p>
+</div>
+
+<div class="card">
+<h3>🏆 Sunday Deepstack</h3>
+<p>Buy-In: $300</p>
+<p>30,000 Starting Chips</p>
+<p>25 Minute Levels</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="flyers">
+
+<h2 class="section-title">Tournament Flyers</h2>
+
+<div class="gallery">
+
+<img src="images/tuesday.png" alt="Tuesday Tournament">
+
+<img src="images/friday.png" alt="Friday Tournament">
+
+<img src="images/sunday.png" alt="Sunday Deepstack">
+
+<img src="images/monster-stack.png" alt="Monster Stack">
+
+<img src="images/high-roller.png" alt="High Roller">
+
+</div>
+
+</section>
+
+<footer>
+
+<p>Must be 21 years of age or older to gamble.</p>
+
+<p>Know When To Stop Before You Start • 1-800-GAMBLER</p>
+
+<p>© Poker Room Tournament Center</p>
+
+</footer>
+
+<script>
+
+const targetDate = new Date("January 2, 2027 11:30:00").getTime();
+
+setInterval(function(){
+
+let now = new Date().getTime();
+let distance = targetDate - now;
+
+let days = Math.floor(distance / (1000*60*60*24));
+let hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+let minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+let seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("timer").innerHTML =
+days + " Days "
++ hours + " Hours "
++ minutes + " Minutes "
++ seconds + " Seconds";
+
+},1000);
+
+</script>
+
+</body>
+</html>
