@@ -3,13 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>Grand Victoria Poker</title>
+  <title>Poker Tournament Schedules &amp; Structures</title>
   <style>
     @font-face {
       font-family: 'Poker Vladimir Nikolic';
-      src: local('Poker Vladimir Nikolic'),
-           local('Poker'),
-           url('fonts/Poker.woff2') format('woff2'),
+      src: url('fonts/Poker.woff2') format('woff2'),
            url('fonts/Poker.woff') format('woff'),
            url('fonts/Poker.ttf') format('truetype'),
            url('Poker.ttf') format('truetype');
@@ -38,12 +36,12 @@
 
     .header {
       background: #ffffff;
-      padding: 24px 16px;
+      padding: 20px 16px;
       text-align: center;
     }
 
     .header img {
-      max-width: 600px;
+      max-width: 520px;
       width: 100%;
       height: auto;
       display: inline-block;
@@ -51,116 +49,106 @@
 
     .banner {
       text-align: center;
-      padding: 36px 20px;
+      padding: 28px 16px;
       background: #111111;
       border-top: 3px solid #d4af37;
       border-bottom: 3px solid #d4af37;
     }
 
     .banner h1 {
-      font-family: 'Poker Vladimir Nikolic', 'Poker', Georgia, 'Times New Roman', serif;
+      font-family: 'Poker Vladimir Nikolic', Georgia, serif;
       color: #d4af37;
-      font-size: clamp(2.25rem, 6vw, 3.75rem);
+      font-size: clamp(1.7rem, 4.5vw, 2.75rem);
       font-weight: normal;
-      margin-bottom: 10px;
-      letter-spacing: 1.5px;
-      text-shadow: 0 2px 10px rgba(212, 175, 55, 0.25);
-    }
-
-    .banner p {
-      font-family: 'Poker Vladimir Nikolic', 'Poker', Arial, Helvetica, sans-serif;
-      font-size: clamp(1.05rem, 2.8vw, 1.35rem);
-      color: #dddddd;
-      max-width: 750px;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      max-width: 850px;
       margin: 0 auto;
-      letter-spacing: 0.75px;
     }
 
     .flyers {
-      max-width: 1600px;
+      max-width: 1500px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 24px 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 20px;
     }
 
     .flyer {
       background: #111111;
-      padding: 12px;
-      border: 3px solid #d4af37;
+      padding: 10px;
+      border: 2px solid #d4af37;
       border-radius: 12px;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
     }
 
     @media (hover: hover) {
       .flyer:hover {
-        transform: translateY(-5px);
+        transform: translateY(-4px);
         box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
       }
-    }
-
-    .flyer-img-wrap {
-      cursor: zoom-in;
-      border-radius: 8px;
-      overflow: hidden;
     }
 
     .flyer img {
       width: 100%;
       display: block;
       border-radius: 8px;
+      cursor: pointer;
     }
 
     .flyer-footer {
+      margin-top: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 10px;
+      padding: 2px 2px 0;
     }
 
     .flyer-title {
-      font-family: 'Poker Vladimir Nikolic', 'Poker', Arial, Helvetica, sans-serif;
+      font-family: 'Poker Vladimir Nikolic', Georgia, serif;
       font-size: 1.05rem;
       font-weight: normal;
-      color: #f3e5ab;
       letter-spacing: 0.5px;
+      color: #f0f0f0;
+      line-height: 1.25;
     }
 
     .btn-pdf {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
       padding: 5px 10px;
       border-radius: 6px;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 0.75rem;
-      font-weight: bold;
+      font-weight: 700;
       text-decoration: none;
-      text-align: center;
-      white-space: nowrap;
-      flex-shrink: 0;
       background: #d4af37;
       color: #0a0a0a;
       border: 1px solid #d4af37;
-      transition: background 0.2s ease, transform 0.1s ease;
-      -webkit-tap-highlight-color: transparent;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .btn-pdf:hover {
-      background: #e5c352;
-    }
-
+    .btn-pdf:hover,
     .btn-pdf:active {
-      transform: scale(0.97);
+      background: #e5c352;
+      color: #000000;
     }
 
-    /* Full-screen Mobile-Friendly Lightbox */
+    /* Fullscreen Lightbox Viewer */
     .lightbox {
       display: none;
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.95);
+      background: rgba(0, 0, 0, 0.96);
       z-index: 9999;
       flex-direction: column;
     }
@@ -176,17 +164,17 @@
       gap: 10px;
       padding: 10px 14px;
       background: #141414;
-      border-bottom: 1px solid #333333;
+      border-bottom: 1px solid #2b2b2b;
       flex-shrink: 0;
     }
 
-    .lightbox-meta {
+    .lightbox-title-wrap {
       min-width: 0;
       flex: 1;
     }
 
     .lightbox-title {
-      font-family: 'Poker Vladimir Nikolic', 'Poker', Arial, Helvetica, sans-serif;
+      font-family: 'Poker Vladimir Nikolic', Georgia, serif;
       color: #d4af37;
       font-size: 1.05rem;
       font-weight: normal;
@@ -197,24 +185,24 @@
     }
 
     .lightbox-counter {
-      color: #aaaaaa;
+      color: #999999;
       font-size: 0.78rem;
     }
 
-    .lightbox-btn {
+    .lightbox-close {
       background: #222222;
       color: #d4af37;
       border: 1px solid #d4af37;
       border-radius: 6px;
       padding: 6px 12px;
-      font-size: 0.85rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
       font-weight: bold;
       cursor: pointer;
-      touch-action: manipulation;
       flex-shrink: 0;
     }
 
-    .lightbox-btn:active {
+    .lightbox-close:hover {
       background: #d4af37;
       color: #0a0a0a;
     }
@@ -227,26 +215,24 @@
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .lightbox-content {
-      width: auto;
-      max-width: 100%;
-      max-height: 100%;
+      width: 100%;
+      max-width: 900px;
       height: auto;
       border: 2px solid #d4af37;
       border-radius: 8px;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.85);
-      transition: width 0.2s ease, max-width 0.2s ease, max-height 0.2s ease;
-      margin: auto;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+      transition: width 0.2s ease, max-width 0.2s ease;
       cursor: zoom-in;
+      user-select: none;
     }
 
     .lightbox-content.zoomed {
       width: 185%;
       max-width: none;
-      max-height: none;
       cursor: zoom-out;
     }
 
@@ -254,29 +240,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 16px;
+      gap: 10px;
+      padding: 10px 14px;
       background: #141414;
-      border-top: 1px solid #333333;
+      border-top: 1px solid #2b2b2b;
       flex-shrink: 0;
     }
 
     .nav-btn {
       background: #222222;
       color: #ffffff;
-      border: 1px solid #d4af37;
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 0.9rem;
+      border: 1px solid #444444;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.85rem;
       font-weight: bold;
       cursor: pointer;
-      touch-action: manipulation;
-      min-width: 105px;
+      min-width: 92px;
     }
 
+    .nav-btn:hover,
     .nav-btn:active {
-      background: #d4af37;
-      color: #0a0a0a;
+      border-color: #d4af37;
+      color: #d4af37;
     }
 
     .lightbox-hint {
@@ -294,81 +281,55 @@
       color: #999999;
       font-size: 0.85rem;
     }
-
-    @media (max-width: 480px) {
-      .flyers {
-        padding: 14px;
-        gap: 16px;
-      }
-      .banner {
-        padding: 26px 14px;
-      }
-      .nav-btn {
-        padding: 8px 12px;
-        min-width: 90px;
-        font-size: 0.85rem;
-      }
-    }
   </style>
 </head>
 <body>
 
   <header class="header">
-    <img src="images/images/logo.jpeg" alt="Grand Victoria Poker Logo">
+    <img src="images/images/logo.jpeg" alt="Poker Room Logo">
   </header>
 
   <section class="banner">
-    <h1>Grand Victoria Poker</h1>
-    <p>Poker Tournament Schedules &amp; Structures</p>
+    <h1>Poker Tournament Schedules &amp; Structures</h1>
   </section>
 
   <main class="flyers">
-    <article class="flyer">
-      <div class="flyer-img-wrap" data-index="0">
-        <img src="images/tuesday.png" alt="$150 Tuesdays Tournament">
-      </div>
+    <article class="flyer" data-index="0">
+      <img src="images/tuesday.png" alt="$150 Tuesdays Tournament" data-title="$150 Tuesdays Tournament">
       <div class="flyer-footer">
-        <span class="flyer-title">$150 Tuesdays Tournament</span>
+        <div class="flyer-title">$150 Tuesdays Tournament</div>
         <a class="btn-pdf" href="150_tuesdays_tournament.pdf" download>Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer">
-      <div class="flyer-img-wrap" data-index="1">
-        <img src="images/friday.png" alt="Nightly Friday Tournament">
-      </div>
+    <article class="flyer" data-index="1">
+      <img src="images/friday.png" alt="Nightly Friday Tournament" data-title="Nightly Friday Tournament">
       <div class="flyer-footer">
-        <span class="flyer-title">Nightly Friday Tournament</span>
+        <div class="flyer-title">Nightly Friday Tournament</div>
         <a class="btn-pdf" href="nightly_friday_tournament.pdf" download>Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer">
-      <div class="flyer-img-wrap" data-index="2">
-        <img src="images/sunday.png" alt="Sunday Deepstack Tournament">
-      </div>
+    <article class="flyer" data-index="2">
+      <img src="images/sunday.png" alt="Sunday Deepstack Tournament" data-title="Sunday Deepstack Tournament">
       <div class="flyer-footer">
-        <span class="flyer-title">Sunday Deepstack Tournament</span>
+        <div class="flyer-title">Sunday Deepstack Tournament</div>
         <a class="btn-pdf" href="sunday_deepstack_tournament.pdf" download>Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer">
-      <div class="flyer-img-wrap" data-index="3">
-        <img src="images/monster-stack.png" alt="First Saturday Monster Stack">
-      </div>
+    <article class="flyer" data-index="3">
+      <img src="images/monster-stack.png" alt="First Saturday Monster Stack" data-title="First Saturday Monster Stack">
       <div class="flyer-footer">
-        <span class="flyer-title">First Saturday Monster Stack</span>
+        <div class="flyer-title">First Saturday Monster Stack</div>
         <a class="btn-pdf" href="first_saturday_monster_stack.pdf" download>Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer">
-      <div class="flyer-img-wrap" data-index="4">
-        <img src="images/high-roller.png" alt="High Roller Tournament">
-      </div>
+    <article class="flyer" data-index="4">
+      <img src="images/high-roller.png" alt="High Roller Tournament" data-title="High Roller Tournament">
       <div class="flyer-footer">
-        <span class="flyer-title">High Roller Tournament</span>
+        <div class="flyer-title">High Roller Tournament</div>
         <a class="btn-pdf" href="high_roller_tournament.pdf" download>Download PDF</a>
       </div>
     </article>
@@ -376,11 +337,11 @@
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
     <div class="lightbox-topbar">
-      <div class="lightbox-meta">
-        <div id="lightbox-title" class="lightbox-title"></div>
-        <div id="lightbox-counter" class="lightbox-counter"></div>
+      <div class="lightbox-title-wrap">
+        <div id="lightbox-title" class="lightbox-title">Tournament Structure</div>
+        <div id="lightbox-counter" class="lightbox-counter">1 of 5</div>
       </div>
-      <button id="lightbox-close" class="lightbox-btn" type="button" aria-label="Close popup">Close &times;</button>
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close popup">Close &times;</button>
     </div>
 
     <div id="lightbox-stage" class="lightbox-stage">
@@ -388,9 +349,9 @@
     </div>
 
     <div class="lightbox-bottombar">
-      <button id="prev-flyer" class="nav-btn" type="button" aria-label="Previous tournament">&larr; Previous</button>
-      <div class="lightbox-hint">Pinch or double-tap to zoom &bull; Swipe for next</div>
-      <button id="next-flyer" class="nav-btn" type="button" aria-label="Next tournament">Next &rarr;</button>
+      <button type="button" id="prev-btn" class="nav-btn">&larr; Previous</button>
+      <div class="lightbox-hint">Pinch or double-tap to zoom</div>
+      <button type="button" id="next-btn" class="nav-btn">Next &rarr;</button>
     </div>
   </div>
 
@@ -399,135 +360,134 @@
   </footer>
 
   <script>
-    const lightbox = document.getElementById('lightbox');
-    const lightboxStage = document.getElementById('lightbox-stage');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxTitle = document.getElementById('lightbox-title');
-    const lightboxCounter = document.getElementById('lightbox-counter');
-    const closeBtn = document.getElementById('lightbox-close');
-    const prevBtn = document.getElementById('prev-flyer');
-    const nextBtn = document.getElementById('next-flyer');
+    (function () {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxStage = document.getElementById('lightbox-stage');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const closeBtn = document.getElementById('lightbox-close');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
 
-    const flyerWraps = Array.from(document.querySelectorAll('.flyer-img-wrap'));
-    const flyersData = flyerWraps.map(function (wrap) {
-      const img = wrap.querySelector('img');
-      return {
-        src: img.currentSrc || img.getAttribute('src'),
-        alt: img.alt || 'Tournament Structure'
-      };
-    });
+      const flyerImages = Array.from(document.querySelectorAll('.flyer img'));
+      let currentIndex = 0;
+      let isZoomed = false;
+      let lastTapTime = 0;
+      let touchStartX = 0;
+      let touchStartY = 0;
 
-    let currentIndex = 0;
-    let isZoomed = false;
-
-    function applyZoomState() {
-      if (isZoomed) {
-        lightboxImg.classList.add('zoomed');
-      } else {
+      function resetZoom() {
+        isZoomed = false;
         lightboxImg.classList.remove('zoomed');
         lightboxStage.scrollTop = 0;
         lightboxStage.scrollLeft = 0;
       }
-    }
 
-    function showFlyer(index) {
-      currentIndex = (index + flyersData.length) % flyersData.length;
-      const item = flyersData[currentIndex];
-      isZoomed = false;
-      applyZoomState();
-      lightboxImg.src = item.src;
-      lightboxImg.alt = item.alt;
-      lightboxTitle.textContent = item.alt;
-      lightboxCounter.textContent = 'Tournament ' + (currentIndex + 1) + ' of ' + flyersData.length;
-    }
-
-    function openLightbox(index) {
-      showFlyer(index);
-      lightbox.classList.add('active');
-      document.body.classList.add('modal-open');
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove('active');
-      document.body.classList.remove('modal-open');
-      lightboxImg.src = '';
-    }
-
-    flyerWraps.forEach(function (wrap, idx) {
-      wrap.addEventListener('click', function () {
-        openLightbox(idx);
-      });
-    });
-
-    prevBtn.addEventListener('click', function () {
-      showFlyer(currentIndex - 1);
-    });
-
-    nextBtn.addEventListener('click', function () {
-      showFlyer(currentIndex + 1);
-    });
-
-    // Desktop click & mobile double-tap to toggle zoom on image
-    let lastTap = 0;
-    lightboxImg.addEventListener('click', function (e) {
-      if (e.pointerType === 'mouse' || !('ontouchstart' in window)) {
+      function toggleZoom() {
         isZoomed = !isZoomed;
-        applyZoomState();
-      }
-    });
-
-    lightboxImg.addEventListener('touchend', function (e) {
-      const now = Date.now();
-      if (now - lastTap < 300) {
-        e.preventDefault();
-        isZoomed = !isZoomed;
-        applyZoomState();
-      }
-      lastTap = now;
-    });
-
-    // Swipe left/right to navigate when not zoomed in
-    let touchStartX = 0;
-    let touchStartY = 0;
-
-    lightboxStage.addEventListener('touchstart', function (e) {
-      if (e.touches.length === 1) {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      }
-    }, { passive: true });
-
-    lightboxStage.addEventListener('touchend', function (e) {
-      if (isZoomed || e.changedTouches.length !== 1) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-        if (dx < 0) {
-          showFlyer(currentIndex + 1);
-        } else {
-          showFlyer(currentIndex - 1);
+        lightboxImg.classList.toggle('zoomed', isZoomed);
+        if (!isZoomed) {
+          lightboxStage.scrollTop = 0;
+          lightboxStage.scrollLeft = 0;
         }
       }
-    }, { passive: true });
 
-    closeBtn.addEventListener('click', closeLightbox);
+      function showSlide(index) {
+        if (!flyerImages.length) return;
+        currentIndex = (index + flyerImages.length) % flyerImages.length;
+        const img = flyerImages[currentIndex];
+        const src = img.currentSrc || img.getAttribute('src');
+        const title = img.getAttribute('data-title') || img.getAttribute('alt') || 'Tournament Structure';
 
-    lightboxStage.addEventListener('click', function (event) {
-      if (event.target === lightboxStage) {
-        closeLightbox();
+        resetZoom();
+        lightboxImg.src = src;
+        lightboxImg.alt = title;
+        lightboxTitle.textContent = title;
+        lightboxCounter.textContent = 'Tournament ' + (currentIndex + 1) + ' of ' + flyerImages.length;
       }
-    });
 
-    document.addEventListener('keydown', function (event) {
-      if (!lightbox.classList.contains('active')) return;
-      if (event.key === 'Escape') {
-        closeLightbox();
-      } else if (event.key === 'ArrowRight') {
-        showFlyer(currentIndex + 1);
-      } else if (event.key === 'ArrowLeft') {
-        showFlyer(currentIndex - 1);
+      function openLightbox(index) {
+        showSlide(index);
+        lightbox.classList.add('active');
+        document.body.classList.add('modal-open');
       }
-    });
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.classList.remove('modal-open');
+        resetZoom();
+        lightboxImg.src = '';
+      }
+
+      flyerImages.forEach(function (img, index) {
+        img.addEventListener('click', function () {
+          openLightbox(index);
+        });
+      });
+
+      prevBtn.addEventListener('click', function () {
+        showSlide(currentIndex - 1);
+      });
+
+      nextBtn.addEventListener('click', function () {
+        showSlide(currentIndex + 1);
+      });
+
+      lightboxImg.addEventListener('click', function () {
+        toggleZoom();
+      });
+
+      lightboxImg.addEventListener('touchend', function (e) {
+        if (e.touches.length > 0) return;
+        const now = Date.now();
+        if (now - lastTapTime < 300) {
+          e.preventDefault();
+          toggleZoom();
+        }
+        lastTapTime = now;
+      });
+
+      lightboxStage.addEventListener('touchstart', function (e) {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      lightboxStage.addEventListener('touchend', function (e) {
+        if (isZoomed || e.changedTouches.length !== 1) return;
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(deltaX) > 65 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+          if (deltaX < 0) {
+            showSlide(currentIndex + 1);
+          } else {
+            showSlide(currentIndex - 1);
+          }
+        }
+      }, { passive: true });
+
+      closeBtn.addEventListener('click', closeLightbox);
+
+      lightboxStage.addEventListener('click', function (event) {
+        if (event.target === lightboxStage) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (!lightbox.classList.contains('active')) return;
+        if (event.key === 'Escape') {
+          closeLightbox();
+        } else if (event.key === 'ArrowLeft') {
+          showSlide(currentIndex - 1);
+        } else if (event.key === 'ArrowRight') {
+          showSlide(currentIndex + 1);
+        }
+      });
+    })();
   </script>
 
 </body>
