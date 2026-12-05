@@ -27,20 +27,21 @@
       font-family: Arial, Helvetica, sans-serif;
       color: #ffffff;
       line-height: 1.5;
-      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
     }
 
-    body.splash-active {
+    body.splash-active,
+    body.modal-open {
       overflow: hidden;
     }
 
-    /* Splash Screen Overlay */
+    /* Intro Splash Screen */
     .splash-screen {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      background: #ffffff;
+      background: #f9f9f9;
       z-index: 20000;
       display: flex;
       flex-direction: column;
@@ -49,7 +50,8 @@
       padding: 24px;
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+      cursor: pointer;
     }
 
     .splash-screen.fade-out {
@@ -59,30 +61,30 @@
     }
 
     .splash-logo {
-      max-width: min(520px, 88vw);
+      max-width: min(460px, 85vw);
       width: 100%;
       height: auto;
-      display: block;
-      animation: splashZoomIn 0.8s ease-out forwards;
+      object-fit: contain;
+      animation: splashZoom 1.4s ease-out forwards;
     }
 
-    .splash-loader {
-      width: 180px;
+    .splash-bar-wrap {
+      width: min(220px, 60vw);
       height: 3px;
-      background: #e5e5e5;
-      border-radius: 3px;
+      background: #e2e2e2;
+      border-radius: 999px;
       overflow: hidden;
       margin-top: 28px;
     }
 
-    .splash-loader-bar {
+    .splash-bar {
       width: 0%;
       height: 100%;
       background: #d4af37;
       animation: splashProgress 1.8s ease-in-out forwards;
     }
 
-    @keyframes splashZoomIn {
+    @keyframes splashZoom {
       0% {
         opacity: 0;
         transform: scale(0.94);
@@ -109,7 +111,7 @@
     }
 
     .header img {
-      max-width: 560px;
+      max-width: 550px;
       width: 100%;
       height: auto;
       display: inline-block;
@@ -123,22 +125,24 @@
       border-bottom: 3px solid #d4af37;
     }
 
-    .banner p {
-      font-family: 'Poker Vladimir Nikolic', Georgia, 'Times New Roman', serif;
-      font-size: clamp(1.35rem, 3.5vw, 2.15rem);
+    .banner h1 {
+      font-family: 'Poker Vladimir Nikolic', Georgia, serif;
+      font-size: clamp(1.5rem, 4.5vw, 2.5rem);
       color: #d4af37;
       max-width: 850px;
       margin: 0 auto;
-      letter-spacing: 0.6px;
+      font-weight: normal;
+      letter-spacing: 1px;
+      line-height: 1.3;
     }
 
     .flyers {
       max-width: 1600px;
       margin: 0 auto;
-      padding: 24px 16px;
+      padding: 20px 16px 32px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-      gap: 22px;
+      gap: 20px;
     }
 
     .flyer {
@@ -148,64 +152,71 @@
       border-radius: 12px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .flyer:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+    @media (hover: hover) {
+      .flyer:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+      }
     }
 
     .flyer img {
       width: 100%;
+      height: auto;
       display: block;
       border-radius: 8px;
       cursor: pointer;
     }
 
     .flyer-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #262626;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid #262626;
     }
 
     .flyer-title {
-      font-family: 'Poker Vladimir Nikolic', Georgia, 'Times New Roman', serif;
-      font-size: 1.05rem;
+      font-family: 'Poker Vladimir Nikolic', Georgia, serif;
+      font-size: 1.15rem;
       font-weight: normal;
-      color: #f2f2f2;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
+      color: #f0f0f0;
+      line-height: 1.25;
+      cursor: pointer;
     }
 
     .btn-pdf {
-      display: inline-block;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
       padding: 5px 10px;
-      border-radius: 5px;
+      border-radius: 6px;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 0.75rem;
       font-weight: bold;
       text-decoration: none;
-      text-align: center;
+      cursor: pointer;
       background: #d4af37;
       color: #0a0a0a;
       border: 1px solid #d4af37;
       white-space: nowrap;
-      flex-shrink: 0;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-pdf:hover,
     .btn-pdf:active {
-      background: #e6c34d;
-      border-color: #e6c34d;
+      background: #e5c352;
+      border-color: #e5c352;
     }
 
-    /* Mobile-Friendly Zoomable Lightbox Modal */
+    /* Mobile-Friendly Zoomable Lightbox */
     .lightbox {
       display: none;
       position: fixed;
@@ -221,210 +232,220 @@
       display: flex;
     }
 
-    .lightbox-toolbar {
+    .lightbox-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
+      gap: 10px;
+      padding: 12px 16px;
       background: #141414;
-      border-bottom: 2px solid #d4af37;
+      border-bottom: 1px solid #2a2a2a;
       flex-shrink: 0;
     }
 
-    .lightbox-title-group {
+    .lightbox-info {
+      display: flex;
+      flex-direction: column;
       min-width: 0;
-      flex: 1;
     }
 
-    .lightbox-caption {
-      font-family: 'Poker Vladimir Nikolic', Georgia, 'Times New Roman', serif;
+    .lightbox-title {
+      font-family: 'Poker Vladimir Nikolic', Georgia, serif;
       color: #d4af37;
       font-weight: normal;
       font-size: 1.15rem;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .lightbox-counter {
-      color: #aaaaaa;
+      color: #999999;
       font-size: 0.78rem;
     }
 
-    .lightbox-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .lightbox-btn {
-      background: #222222;
-      color: #ffffff;
-      border: 1px solid #d4af37;
-      border-radius: 6px;
-      padding: 7px 11px;
-      font-size: 0.9rem;
-      font-weight: bold;
-      cursor: pointer;
-      min-width: 38px;
-      touch-action: manipulation;
-    }
-
-    .lightbox-btn:hover,
-    .lightbox-btn:active {
-      background: #d4af37;
-      color: #0a0a0a;
-    }
-
     .lightbox-close {
-      background: #d4af37;
-      color: #0a0a0a;
-      border: none;
-      border-radius: 6px;
-      padding: 7px 12px;
+      background: #222222;
+      color: #d4af37;
+      border: 1px solid #444444;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 0.95rem;
       font-weight: bold;
       cursor: pointer;
-      touch-action: manipulation;
+      flex-shrink: 0;
     }
 
-    .lightbox-stage {
+    .lightbox-close:hover,
+    .lightbox-close:active {
+      background: #d4af37;
+      color: #0a0a0a;
+    }
+
+    .lightbox-viewport {
       flex: 1;
-      width: 100%;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-x pan-y pinch-zoom;
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
     }
 
     .lightbox-content {
       width: 100%;
-      max-width: 900px;
+      max-width: 720px;
       height: auto;
       border: 2px solid #d4af37;
       border-radius: 8px;
       box-shadow: 0 0 30px rgba(0, 0, 0, 0.85);
+      transform-origin: top center;
       transition: width 0.2s ease, max-width 0.2s ease;
-      margin: auto;
       cursor: zoom-in;
     }
 
     .lightbox-content.zoomed {
+      width: 165%;
+      max-width: none;
       cursor: zoom-out;
     }
 
-    .lightbox-bottom-nav {
+    .lightbox-bottombar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 10px 16px;
       background: #141414;
-      border-top: 1px solid #2b2b2b;
+      border-top: 1px solid #2a2a2a;
       flex-shrink: 0;
     }
 
-    .nav-arrow-btn {
+    .nav-btn {
       background: #222222;
       color: #ffffff;
-      border: 1px solid #d4af37;
-      border-radius: 6px;
+      border: 1px solid #444444;
+      border-radius: 8px;
       padding: 8px 14px;
-      font-size: 0.88rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.85rem;
       font-weight: bold;
       cursor: pointer;
-      touch-action: manipulation;
+      min-width: 92px;
     }
 
-    .nav-arrow-btn:hover,
-    .nav-arrow-btn:active {
+    .nav-btn:hover,
+    .nav-btn:active {
       background: #d4af37;
       color: #0a0a0a;
+      border-color: #d4af37;
     }
 
     .lightbox-hint {
       text-align: center;
       font-size: 0.78rem;
-      color: #bbbbbb;
-      flex: 1;
+      color: #aaaaaa;
+      padding: 0 6px;
     }
 
     .footer {
       text-align: center;
-      padding: 24px 16px;
+      padding: 25px 20px;
       background: #111111;
       border-top: 1px solid #222222;
       color: #999999;
-      font-size: 0.82rem;
-      line-height: 1.6;
+      font-size: 0.85rem;
+      max-width: 100%;
     }
 
     .footer p {
       max-width: 900px;
       margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        padding: 18px 12px;
+      }
+
+      .banner {
+        padding: 22px 14px;
+      }
+
+      .flyers {
+        padding: 16px 12px 28px;
+        gap: 16px;
+      }
+
+      .lightbox-viewport {
+        padding: 10px;
+      }
+
+      .nav-btn {
+        padding: 8px 10px;
+        min-width: 78px;
+        font-size: 0.8rem;
+      }
     }
   </style>
 </head>
 <body class="splash-active">
 
-  <!-- Intro Splash Screen -->
-  <div id="splashScreen" class="splash-screen" role="dialog" aria-label="Welcome to Grand Victoria Casino Elgin">
-    <!-- Place the Grand Victoria Casino Elgin logo at images/gvc-splash.png (or update src below) -->
-    <img src="images/gvc-splash.png" alt="Grand Victoria Casino Elgin" class="splash-logo">
-    <div class="splash-loader" aria-hidden="true">
-      <div class="splash-loader-bar"></div>
+  <!-- Intro Splash Screen with Embedded Grand Victoria Casino Elgin Logo -->
+  <div id="splashScreen" class="splash-screen" role="dialog" aria-label="Grand Victoria Casino Elgin">
+    <img src="data:image/png;base64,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" alt="Grand Victoria Casino Elgin" class="splash-logo">
+    <div class="splash-bar-wrap">
+      <div class="splash-bar"></div>
     </div>
   </div>
 
   <header class="header">
-    <img src="images/images/logo.jpeg" alt="Grand Victoria Casino Elgin Poker Room Logo">
+    <img src="images/images/logo.jpeg" alt="World Series of Poker Room Logo">
   </header>
 
   <section class="banner">
-    <p>Poker Tournament Schedules &amp; Structures</p>
+    <h1>Poker Tournament Schedules &amp; Structures</h1>
   </section>
 
   <main class="flyers">
-    <article class="flyer">
-      <img class="flyer-img" src="images/tuesday.png" alt="$150 Tuesdays Tournament">
+    <article class="flyer" data-index="0">
+      <img src="images/tuesday.png" alt="$150 Tuesdays Tournament" class="flyer-img">
       <div class="flyer-footer">
         <div class="flyer-title">$150 Tuesdays Tournament</div>
         <a href="150_tuesdays_tournament.pdf" download class="btn-pdf">Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer">
-      <img class="flyer-img" src="images/friday.png" alt="Nightly Friday Tournament">
+    <article class="flyer" data-index="1">
+      <img src="images/friday.png" alt="Nightly Friday Tournament" class="flyer-img">
       <div class="flyer-footer">
         <div class="flyer-title">Nightly Friday Tournament</div>
         <a href="nightly_friday_tournament.pdf" download class="btn-pdf">Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer">
-      <img class="flyer-img" src="images/sunday.png" alt="Sunday Deepstack Tournament">
+    <article class="flyer" data-index="2">
+      <img src="images/sunday.png" alt="Sunday Deepstack Tournament" class="flyer-img">
       <div class="flyer-footer">
         <div class="flyer-title">Sunday Deepstack Tournament</div>
         <a href="sunday_deepstack_tournament.pdf" download class="btn-pdf">Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer">
-      <img class="flyer-img" src="images/monster-stack.png" alt="First Saturday Monster Stack">
+    <article class="flyer" data-index="3">
+      <img src="images/monster-stack.png" alt="First Saturday Monster Stack" class="flyer-img">
       <div class="flyer-footer">
         <div class="flyer-title">First Saturday Monster Stack</div>
         <a href="first_saturday_monster_stack.pdf" download class="btn-pdf">Download PDF</a>
       </div>
     </article>
 
-    <article class="flyer">
-      <img class="flyer-img" src="images/high-roller.png" alt="High Roller Tournament">
+    <article class="flyer" data-index="4">
+      <img src="images/high-roller.png" alt="High Roller Tournament" class="flyer-img">
       <div class="flyer-footer">
         <div class="flyer-title">High Roller Tournament</div>
         <a href="high_roller_tournament.pdf" download class="btn-pdf">Download PDF</a>
@@ -432,25 +453,23 @@
     </article>
   </main>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
-    <div class="lightbox-toolbar">
-      <div class="lightbox-title-group">
-        <div id="lightbox-caption" class="lightbox-caption"></div>
-        <div id="lightbox-counter" class="lightbox-counter"></div>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-topbar">
+      <div class="lightbox-info">
+        <span id="lightbox-title" class="lightbox-title">Tournament Structure</span>
+        <span id="lightbox-counter" class="lightbox-counter">1 of 5</span>
       </div>
-      <div class="lightbox-controls">
-        <button type="button" id="closeLightboxBtn" class="lightbox-close" aria-label="Close popup">Close &times;</button>
-      </div>
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close popup">Close &times;</button>
     </div>
 
-    <div id="lightboxStage" class="lightbox-stage">
+    <div id="lightbox-viewport" class="lightbox-viewport">
       <img id="lightbox-img" class="lightbox-content" src="" alt="Expanded Tournament Flyer">
     </div>
 
-    <div class="lightbox-bottom-nav">
-      <button type="button" id="prevFlyerBtn" class="nav-arrow-btn" aria-label="Previous tournament">&larr; Prev</button>
-      <div class="lightbox-hint">Pinch or double-tap to zoom &bull; Swipe for next</div>
-      <button type="button" id="nextFlyerBtn" class="nav-arrow-btn" aria-label="Next tournament">Next &rarr;</button>
+    <div class="lightbox-bottombar">
+      <button type="button" id="prev-btn" class="nav-btn" aria-label="Previous tournament">&larr; Previous</button>
+      <div class="lightbox-hint">Pinch or tap image to zoom</div>
+      <button type="button" id="next-btn" class="nav-btn" aria-label="Next tournament">Next &rarr;</button>
     </div>
   </div>
 
@@ -459,159 +478,134 @@
   </footer>
 
   <script>
-    (function () {
-      // Splash screen controller
-      const splashScreen = document.getElementById('splashScreen');
-      function hideSplash() {
-        if (!splashScreen || splashScreen.classList.contains('fade-out')) return;
-        splashScreen.classList.add('fade-out');
-        document.body.classList.remove('splash-active');
-        setTimeout(function () {
-          splashScreen.style.display = 'none';
-        }, 700);
-      }
+    const splashScreen = document.getElementById('splashScreen');
+    let splashDismissed = false;
 
-      window.addEventListener('load', function () {
-        setTimeout(hideSplash, 1900);
+    function dismissSplash() {
+      if (splashDismissed) return;
+      splashDismissed = true;
+      splashScreen.classList.add('fade-out');
+      document.body.classList.remove('splash-active');
+      setTimeout(function () {
+        splashScreen.style.display = 'none';
+      }, 750);
+    }
+
+    window.addEventListener('load', function () {
+      setTimeout(dismissSplash, 1900);
+    });
+
+    setTimeout(dismissSplash, 2600);
+    splashScreen.addEventListener('click', dismissSplash);
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxViewport = document.getElementById('lightbox-viewport');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const closeBtn = document.getElementById('lightbox-close');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    const flyerCards = Array.from(document.querySelectorAll('.flyer'));
+    let currentIndex = 0;
+
+    function resetZoom() {
+      lightboxImg.classList.remove('zoomed');
+      lightboxViewport.scrollTo(0, 0);
+    }
+
+    function showFlyer(index) {
+      currentIndex = (index + flyerCards.length) % flyerCards.length;
+      const img = flyerCards[currentIndex].querySelector('.flyer-img');
+      const imgSrc = img.currentSrc || img.getAttribute('src');
+      lightboxImg.src = imgSrc;
+      lightboxImg.alt = img.alt;
+      lightboxTitle.textContent = img.alt || 'Tournament Structure';
+      lightboxCounter.textContent = 'Tournament ' + (currentIndex + 1) + ' of ' + flyerCards.length;
+      resetZoom();
+    }
+
+    function openLightbox(index) {
+      showFlyer(index);
+      lightbox.classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.classList.remove('modal-open');
+      lightboxImg.src = '';
+      resetZoom();
+    }
+
+    flyerCards.forEach(function (card, index) {
+      const img = card.querySelector('.flyer-img');
+      const title = card.querySelector('.flyer-title');
+      img.addEventListener('click', function () {
+        openLightbox(index);
       });
-
-      // Fallback timer in case an asset is slow to load
-      setTimeout(hideSplash, 3500);
-
-      // Allow tapping the splash screen to enter immediately
-      splashScreen.addEventListener('click', hideSplash);
-
-      const lightbox = document.getElementById('lightbox');
-      const lightboxStage = document.getElementById('lightboxStage');
-      const lightboxImg = document.getElementById('lightbox-img');
-      const lightboxCaption = document.getElementById('lightbox-caption');
-      const lightboxCounter = document.getElementById('lightbox-counter');
-      const closeBtn = document.getElementById('closeLightboxBtn');
-      const prevBtn = document.getElementById('prevFlyerBtn');
-      const nextBtn = document.getElementById('nextFlyerBtn');
-      const flyerImages = Array.from(document.querySelectorAll('.flyer-img'));
-
-      let currentIndex = 0;
-      let isZoomed = false;
-      let touchStartX = 0;
-      let touchStartY = 0;
-
-      function applyZoom() {
-        if (isZoomed) {
-          lightboxImg.style.width = '180%';
-          lightboxImg.style.maxWidth = 'none';
-          lightboxImg.classList.add('zoomed');
-        } else {
-          lightboxImg.style.width = '100%';
-          lightboxImg.style.maxWidth = '900px';
-          lightboxImg.classList.remove('zoomed');
-        }
-      }
-
-      function showFlyer(index) {
-        if (flyerImages.length === 0) return;
-        currentIndex = (index + flyerImages.length) % flyerImages.length;
-        const img = flyerImages[currentIndex];
-        const source = img.currentSrc || img.getAttribute('src');
-
-        isZoomed = false;
-        applyZoom();
-
-        lightboxImg.src = source;
-        lightboxImg.alt = img.alt || 'Expanded Tournament Flyer';
-        lightboxCaption.textContent = img.alt || 'Tournament Structure';
-        lightboxCounter.textContent = 'Tournament ' + (currentIndex + 1) + ' of ' + flyerImages.length;
-        lightboxStage.scrollTop = 0;
-        lightboxStage.scrollLeft = 0;
-      }
-
-      function openLightbox(index) {
-        showFlyer(index);
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeLightbox() {
-        lightbox.classList.remove('active');
-        lightboxImg.src = '';
-        isZoomed = false;
-        applyZoom();
-        document.body.style.overflow = '';
-      }
-
-      flyerImages.forEach(function (img, idx) {
-        img.addEventListener('click', function () {
-          openLightbox(idx);
-        });
+      title.addEventListener('click', function () {
+        openLightbox(index);
       });
+    });
 
-      prevBtn.addEventListener('click', function () {
-        showFlyer(currentIndex - 1);
-      });
+    lightboxImg.addEventListener('click', function (event) {
+      event.stopPropagation();
+      lightboxImg.classList.toggle('zoomed');
+    });
 
-      nextBtn.addEventListener('click', function () {
-        showFlyer(currentIndex + 1);
-      });
+    prevBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      showFlyer(currentIndex - 1);
+    });
 
-      // Toggle zoom on desktop click or mobile double-tap
-      let lastTap = 0;
-      lightboxImg.addEventListener('click', function (event) {
-        const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-        if (!isTouch) {
-          isZoomed = !isZoomed;
-          applyZoom();
-          return;
-        }
-        const now = Date.now();
-        if (now - lastTap < 300) {
-          event.preventDefault();
-          isZoomed = !isZoomed;
-          applyZoom();
-        }
-        lastTap = now;
-      });
+    nextBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      showFlyer(currentIndex + 1);
+    });
 
-      // Touch swipe navigation when not zoomed in
-      lightboxStage.addEventListener('touchstart', function (event) {
-        if (event.touches.length === 1) {
-          touchStartX = event.touches[0].clientX;
-          touchStartY = event.touches[0].clientY;
-        }
-      }, { passive: true });
+    closeBtn.addEventListener('click', closeLightbox);
 
-      lightboxStage.addEventListener('touchend', function (event) {
-        if (isZoomed || event.changedTouches.length !== 1) return;
-        const deltaX = event.changedTouches[0].clientX - touchStartX;
-        const deltaY = event.changedTouches[0].clientY - touchStartY;
+    lightboxViewport.addEventListener('click', function (event) {
+      if (event.target === lightboxViewport) {
+        closeLightbox();
+      }
+    });
 
-        if (Math.abs(deltaX) > 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    lightboxViewport.addEventListener('touchstart', function (event) {
+      if (event.touches.length === 1) {
+        touchStartX = event.changedTouches[0].screenX;
+      }
+    }, { passive: true });
+
+    lightboxViewport.addEventListener('touchend', function (event) {
+      if (event.changedTouches.length === 1 && !lightboxImg.classList.contains('zoomed')) {
+        touchEndX = event.changedTouches[0].screenX;
+        const deltaX = touchEndX - touchStartX;
+        if (Math.abs(deltaX) > 65) {
           if (deltaX < 0) {
             showFlyer(currentIndex + 1);
           } else {
             showFlyer(currentIndex - 1);
           }
         }
-      }, { passive: true });
+      }
+    }, { passive: true });
 
-      closeBtn.addEventListener('click', closeLightbox);
-
-      lightboxStage.addEventListener('click', function (event) {
-        if (event.target === lightboxStage) {
-          closeLightbox();
-        }
-      });
-
-      document.addEventListener('keydown', function (event) {
-        if (!lightbox.classList.contains('active')) return;
-        if (event.key === 'Escape') {
-          closeLightbox();
-        } else if (event.key === 'ArrowLeft') {
-          showFlyer(currentIndex - 1);
-        } else if (event.key === 'ArrowRight') {
-          showFlyer(currentIndex + 1);
-        }
-      });
-    })();
+    document.addEventListener('keydown', function (event) {
+      if (!lightbox.classList.contains('active')) return;
+      if (event.key === 'Escape') {
+        closeLightbox();
+      } else if (event.key === 'ArrowLeft') {
+        showFlyer(currentIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        showFlyer(currentIndex + 1);
+      }
+    });
   </script>
 
 </body>
